@@ -1621,9 +1621,16 @@ body.iitj-de { interpolate-size: allow-keywords; }
 @media (prefers-reduced-motion: reduce) {
   body.iitj-de details::details-content, body.iitj-de [data-accordion="icon"] { transition: none; }
 }
+  /* The chevron is drawn from two borders of a square turned 45 degrees, so the visible "V" sits
+     below and left of the square's middle. Pull it up 8px and drop the side margin so the V itself is
+     centred in its 20px box, and turning the box 180 degrees spins the V in place. */
+  .iitj-de .iitj-faq_chev { margin: -8px 0 0; }
+  /* The arrow keeps its own centring (flex), so it turns about its middle. */
   .iitj-de [data-accordion="icon"] {
-    display: inline-block;
     transition: transform 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  :where(.iitj-de) a:hover {
+    outline: 0;
   }
   .iitj-de details[open] [data-accordion="icon"] {
     transform: rotate(180deg);
