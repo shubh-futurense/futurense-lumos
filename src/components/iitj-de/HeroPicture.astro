@@ -37,9 +37,10 @@ const wide = await getImage({
 });
 const tall = await getImage({
   src: asset(mobile),
-  widths: [480, 640, 780, 1000].filter((w) => w <= asset(mobile).width),
+  widths: [420, 560, 720, 1000].filter((w) => w <= asset(mobile).width),
   format: "webp",
-  quality: 80,
+  // Phones: a little more compression, since this photo decides how fast the first screen paints.
+  quality: 68,
 });
 ---
 
