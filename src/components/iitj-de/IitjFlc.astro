@@ -2128,6 +2128,14 @@ import SiteImg from "@/components/media/SiteImg.astro";
     .icon-height-xsmall {
       height: 1.5rem;
     }
+    /* Company logos keep their own width, as on the live page (photo files would otherwise be
+       stretched to the card's width and cropped). */
+    img.icon-height-xsmall {
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      background-color: transparent;
+    }
     .pointer-events-none {
       pointer-events: none;
     }
