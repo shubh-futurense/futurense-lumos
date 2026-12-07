@@ -1,0 +1,30 @@
+---
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import ProgramThankYou from "@/components/content/ProgramThankYou.astro";
+import { iitjBsc as p } from "@/data/programs/iitj-bsc.ts";
+
+// Shown after the lead form on the IIT Jodhpur PG Diploma / Executive M.Tech in Artificial Intelligence page.
+const thanks = {
+  title: "Thank you for your interest",
+  brochure: "https://futurense-assets.s3.ap-south-1.amazonaws.com/brochures/IITJ+-+PG+Diploma+and+M.Tech.+in+Artificial+Intelligence.pdf",
+  whatsapp: "919958815791",
+  phone: "08065006393",
+  schedule: "https://calendar.app.google/vBmRcSBciQtMkFwg8",
+  apply: "https://applications.futurense.com/signup?program_code=IITJ-PGMT-AI&team_code=iitum8z",
+};
+---
+
+<ProgramLayout
+  title="PG Diploma and Executive M.Tech in Artificial Intelligence (AI) Thank you"
+  description="Achieve your IIT dream with Futurense Uni. Fast-track your career with degrees from top IITs, immersive live classes, campus experiences & MAANG leader mentorship."
+  exactTitle
+  noindex
+  leadOnly="/iit-jodhpur/mtech-ai"
+  logo={p.nav.logo}
+  footerLogo={p.footer.logo}
+  phone={thanks.phone}
+  navTheme="dark"
+  applyHref={thanks.apply}
+>
+  <ProgramThankYou thanks={thanks} />
+</ProgramLayout>

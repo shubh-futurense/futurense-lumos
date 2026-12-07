@@ -1,0 +1,47 @@
+---
+---
+
+<div data-mbar="" class="iitj-mbar">
+  <a
+    data-modal-trigger="brochure"
+    href="#brochure"
+    class="iitj-snav_btn iitj-snav_btn-line is-ai iitj-mbar_btn"
+  >
+    Brochure
+  </a>
+  <a href="#apply" class="iitj-snav_btn is-ai iitj-mbar_btn">
+    Apply Now
+  </a>
+</div>
+
+<style is:global>
+  @layer components {
+    .iitj-mbar {
+      display: none;
+    }
+    @media screen and (max-width: 991px) {
+      .iitj-mbar {
+        z-index: 900;
+        background-color: #fff;
+        border-top: 1px solid #d5deef;
+        column-gap: 0.5rem;
+        padding: 12px 1rem;
+        transition: transform 0.2s ease-out;
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: translateY(110%);
+      }
+    }
+    @media screen and (max-width: 991px) {
+      .iitj-mbar_btn {
+        flex: 1;
+        height: 48px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+  }
+</style>

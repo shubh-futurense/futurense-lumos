@@ -14,6 +14,9 @@ const KEEP_PAGES = [
   // IIT Jodhpur PG Diploma / Executive M.Tech in Data Engineering and Agentic AI
   "/iit-jodhpur/pg-diploma-mtech-data-engineering",
   "/iit-jodhpur/pg-diploma-and-mtech-in-data-engineering-iit-jodhpur-thank-you",
+  // IIT Jodhpur PG Diploma / Executive M.Tech in Artificial Intelligence
+  "/iit-jodhpur/mtech-ai",
+  "/iit-jodhpur/pg-diploma-and-mtech-in-artificial-intelligence-thank-you",
 ];
 // Shared files every page needs: styles, scripts, images, fonts, icons.
 const KEEP_TOP = new Set(["_astro", "iit-jodhpur", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "og-image.jpg"]);

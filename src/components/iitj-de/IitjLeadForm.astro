@@ -13,9 +13,18 @@ interface Props {
   variant: "hero" | "brochure";
   /** Where to send the visitor after submitting. */
   redirect: string;
+  /** LeadSquared course name. Defaults to the Data Engineering program. */
+  course?: string;
+  /** Webflow button combo classes, as on the live page. */
+  buttonClass?: string;
 }
 
-const { variant, redirect } = Astro.props;
+const {
+  variant,
+  redirect,
+  course = "IIT Jodhpur - PG Diploma and MTech.* in Data Engineering and Agentic AI",
+  buttonClass,
+} = Astro.props;
 const hero = variant === "hero";
 const id = (name: string) => `${variant}-${name}`;
 const experience = [
@@ -31,8 +40,6 @@ const experience = [
   "9 Years",
   "10+ Years",
 ];
-const course =
-  "IIT Jodhpur - PG Diploma and MTech.* in Data Engineering and Agentic AI";
 ---
 
 <div class="contact_form_component form-class">
@@ -222,7 +229,7 @@ const course =
     <button
       class:list={[
         "button w-button",
-        hero ? "iitj-form-btn royal-blue" : "full-black",
+        buttonClass ?? (hero ? "iitj-form-btn royal-blue" : "full-black"),
       ]}
       type="submit"
     >
