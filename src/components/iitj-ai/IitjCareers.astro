@@ -1082,6 +1082,12 @@ import SiteImg from "@/components/media/SiteImg.astro";
       padding-left: 0.5rem;
       padding-right: 0.5rem;
     }
+    /* Repeated after the base rule so it keeps winning, as on the live page. */
+    @media screen and (max-width: 991px) {
+      .item-slider_cms_item.swiper-slide.iitj-slide-role {
+        width: 50%;
+      }
+    }
     @media screen and (max-width: 767px) {
       .item-slider_cms_item.swiper-slide.iitj-slide-role {
         width: 80%;
@@ -1122,12 +1128,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
       .iitj-assist_item .iitj-text-grey {
         font-size: 13px;
         line-height: 1.45;
-      }
-    }
-    /* Repeated after the rule above so it keeps winning, as on the live page. */
-    @media screen and (max-width: 991px) {
-      .item-slider_cms_item.swiper-slide.iitj-slide-role {
-        width: 50%;
       }
     }
   }
