@@ -191,3 +191,33 @@ body.iitj-ai { interpolate-size: allow-keywords; }
    Last in the layer so it wins over the element defaults above, as it does on the live page. */
 :where(.iitj-ai) a, .iitj-ai .w-input, .iitj-ai .w-select, .iitj-ai .w-tab-link, .iitj-ai .w-nav-brand, .iitj-ai .w-dropdown-toggle, .iitj-ai .w-dropdown-link { color: inherit; text-decoration: inherit; font-size: inherit; }
 }
+
+/* Lenis smooth scrolling (node_modules/lenis/dist/lenis.css), used by src/scripts/iitj-de/smooth-scroll.ts. */
+@layer components {
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+}

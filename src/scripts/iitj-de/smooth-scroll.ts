@@ -3,9 +3,8 @@
 // ask their system for reduced motion.
 const start = () => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  Promise.all([import("lenis"), import("lenis/dist/lenis.css")]).then(
-    ([{ default: Lenis }]) => new Lenis({ autoRaf: true }),
-  );
+  // Lenis's own small stylesheet is in the page CSS (iitj-de.css / iitj-ai.css).
+  import("lenis").then(({ default: Lenis }) => new Lenis({ autoRaf: true }));
 };
 if (document.readyState === "complete") start();
 else addEventListener("load", start, { once: true });
