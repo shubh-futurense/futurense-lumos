@@ -3,9 +3,6 @@
 name: Fetch assets
 on:
   workflow_dispatch:
-  push:
-    branches: [mtech-ai]
-    paths: ["src/components/**", "src/pages/**"]
 permissions:
   contents: write
 jobs:
