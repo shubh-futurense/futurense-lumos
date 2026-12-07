@@ -221,3 +221,22 @@ html.lenis body {
   transition-behavior: allow-discrete;
 }
 }
+
+/* Hover for the nav and menu buttons (not on the live page, added on request). Same treatment as the
+   page's other buttons of the same colours: filled orange darkens like the hero "Submit" button,
+   white-with-orange-text tints peach like the white "Apply Now" buttons, both over 0.2s ease. */
+@layer components {
+  .iitj-btn.iitj-nav_btn.is-ai,
+  .iitj-snav_btn.is-ai {
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .iitj-btn.iitj-nav_btn.is-ai:hover,
+  .iitj-snav_btn.is-ai:not(.iitj-snav_btn-line):hover {
+    background-color: #c2530f;
+    border-color: #c2530f;
+  }
+  .iitj-snav_btn.iitj-snav_btn-line.is-ai:hover {
+    background-color: #fdeee4;
+    color: #c2530f;
+  }
+}
