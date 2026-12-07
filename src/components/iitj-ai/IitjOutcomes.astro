@@ -466,5 +466,11 @@ import SiteImg from "@/components/media/SiteImg.astro";
         line-height: 1.55;
       }
     }
+    /* Repeated after the rule above so it keeps winning, as on the live page. */
+    @media screen and (max-width: 991px) {
+      .item-slider_cms_item.swiper-slide.iitj-slide-oc {
+        width: 50%;
+      }
+    }
   }
 </style>

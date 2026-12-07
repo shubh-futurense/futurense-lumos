@@ -249,7 +249,7 @@ import SiteImg from "@/components/media/SiteImg.astro";
       current = id;
       links.forEach((a) => {
         const on = a.getAttribute("href") === `#${id}`;
-        a.style.backgroundColor = on ? "#1f5fd6" : "";
+        a.style.backgroundColor = on ? "#e8681a" : "";
         a.style.color = on ? "#fff" : "";
         if (on && row.scrollWidth > row.clientWidth)
           row.scrollTo({
