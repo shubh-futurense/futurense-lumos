@@ -165,6 +165,7 @@ body.iitj-ai { font-family: Inter, Arial, sans-serif; background-color: #fff; co
 
 /* Accordion behaviour from the live page's custom code. */
 .iitj-ai summary::-webkit-details-marker { display: none; }
+.iitj-ai [data-accordion="icon"] { display: inline-block; transition: transform 0.6s cubic-bezier(0.625, 0.05, 0, 1); }
 .iitj-ai details[open] [data-accordion="icon"] { transform: rotate(180deg); }
 
 /* From the live page's custom code: links and form controls take their parent's colour and size.
