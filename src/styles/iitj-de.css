@@ -1667,20 +1667,15 @@ html.lenis body {
 }
 }
 
-/* Hover for the nav and menu buttons (not on the live page, added on request). Same treatment as the
-   page's other buttons of the same colours: filled blue turns black like the hero "Submit" button,
-   white-with-blue-text tints light blue like the section menu links, both over 0.2s ease. */
+/* Hover for the top nav "Download Brochure" button (not on the live page, added on request): turns
+   black like the hero "Submit" button, the page's other filled blue button, over 0.2s ease.
+   The sticky section menu's buttons keep the live page's no-hover look, as asked. */
 @layer components {
-  .iitj-de .iitj-nav_btn,
-  .iitj-de .iitj-snav_btn {
+  .iitj-de .iitj-nav_btn {
     transition: color 0.2s, border-color 0.2s, background-color 0.2s;
   }
-  .iitj-de .iitj-nav_btn:hover,
-  .iitj-de .iitj-snav_btn:not(.iitj-snav_btn-line):hover {
+  .iitj-de .iitj-nav_btn:hover {
     background-color: var(--_primitives---colors--black, #000);
     border-color: var(--_primitives---colors--black, #000);
-  }
-  .iitj-de .iitj-snav_btn.iitj-snav_btn-line:hover {
-    background-color: #eef3fc;
   }
 }
