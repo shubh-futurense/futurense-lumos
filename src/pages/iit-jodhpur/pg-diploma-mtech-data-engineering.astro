@@ -7,6 +7,7 @@
  */
 import "@/styles/iitj-de.css";
 import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import HeroPreload from "@/components/iitj-de/HeroPreload.astro";
 import IitjHero from "@/components/iitj-de/IitjHero.astro";
 import IitjWhy from "@/components/iitj-de/IitjWhy.astro";
 import IitjPractical from "@/components/iitj-de/IitjPractical.astro";
@@ -36,6 +37,11 @@ import { iitjDeSchema } from "@/data/programs/iitj-de-schema.ts";
   bodyClass="iitj-de font-inter"
   schema={iitjDeSchema}
 >
+  <HeroPreload
+    slot="head"
+    desktop="A/6ae1846821000305392a4f90_IIT%20Jodhpur%20(1).avif"
+    mobile="A/6ae184cd350ae7d223ad97c5_span.pseudo-before%20(1).avif"
+  />
   <div class="main-wrapper">
     <IitjHero />
     <IitjWhy />

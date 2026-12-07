@@ -552,7 +552,8 @@
   if (first) first.open = true;
 </script>
 
-<style is:global>
+<!-- Inline, next to the section, so it does not delay the first screen. -->
+<style is:inline>
   @layer components {
     /* Until the script runs, show only the first FAQ category. */
     .tab_content_list > :not(:first-child) {

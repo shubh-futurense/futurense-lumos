@@ -129,7 +129,8 @@ import IitjLeadForm from "@/components/iitj-de/IitjLeadForm.astro";
   }
 </script>
 
-<style is:global>
+<!-- Inline, next to the section, so it does not delay the first screen. -->
+<style is:inline>
   @layer components {
     .button.blue-full {
       border-color: var(--_primitives---colors--blue);

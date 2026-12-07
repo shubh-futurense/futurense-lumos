@@ -499,7 +499,8 @@ import SiteImg from "@/components/media/SiteImg.astro";
   initLogoStrips(section);
 </script>
 
-<style is:global>
+<!-- Inline, next to the section, so it does not delay the first screen. -->
+<style is:inline>
   @layer components {
     .margin-medium {
       margin: 2rem;

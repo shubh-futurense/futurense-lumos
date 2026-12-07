@@ -120,7 +120,8 @@ import SiteImg from "@/components/media/SiteImg.astro";
   initMarquees(document.getElementById("highlights")!);
 </script>
 
-<style is:global>
+<!-- Inline, next to the section, so it does not delay the first screen. -->
+<style is:inline>
   @layer components {
     .iitj-practical {
       grid-template-rows: auto;

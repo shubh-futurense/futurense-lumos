@@ -1,0 +1,34 @@
+---
+/**
+ * Head links that start downloading the hero photo (the largest thing on the first screen)
+ * as soon as the HTML arrives, instead of after the page's stylesheet has been read.
+ * Use with slot="head", with the same photos as the page's <HeroPicture>.
+ */
+import { heroImages, DESKTOP_MEDIA } from "./hero-images.ts";
+
+interface Props {
+  desktop: string;
+  mobile: string;
+}
+
+const { wide, tall } = await heroImages(Astro.props.desktop, Astro.props.mobile);
+---
+
+<link
+  rel="preload"
+  as="image"
+  type="image/webp"
+  imagesrcset={wide.srcSet.attribute}
+  imagesizes="100vw"
+  media={DESKTOP_MEDIA}
+  fetchpriority="high"
+/>
+<link
+  rel="preload"
+  as="image"
+  type="image/webp"
+  imagesrcset={tall.srcSet.attribute}
+  imagesizes="100vw"
+  media="(max-width: 991px)"
+  fetchpriority="high"
+/>

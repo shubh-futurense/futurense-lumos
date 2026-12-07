@@ -263,7 +263,8 @@ import SiteImg from "@/components/media/SiteImg.astro";
   initLogoStrips(section);
 </script>
 
-<style is:global>
+<!-- Inline, next to the section, so it does not delay the first screen. -->
+<style is:inline>
   @layer components {
     .iitj-heading-48.iitj-text-ink.is-ai.is-sub {
       letter-spacing: -0.01em;
