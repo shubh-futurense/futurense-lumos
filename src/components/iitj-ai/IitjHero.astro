@@ -1,4 +1,5 @@
 ---
+import HeroPicture from "@/components/iitj-de/HeroPicture.astro";
 import IitjLeadForm from "@/components/iitj-de/IitjLeadForm.astro";
 import { withBase } from "@/utils/base.ts";
 import SiteImg from "@/components/media/SiteImg.astro";
@@ -6,19 +7,10 @@ import SiteImg from "@/components/media/SiteImg.astro";
 
 <section class="iitj-hero is-ai">
   <div class="iitj-hero_bg is-ai">
-    <SiteImg
-      src="A/6ae1846821000305392a4f90_IIT%20Jodhpur%20(1).avif"
+    <HeroPicture
+      desktop="A/6ae1846821000305392a4f90_IIT%20Jodhpur%20(1).avif"
+      mobile="A/6ae184cd350ae7d223ad97c5_span.pseudo-before%20(1).avif"
       alt="IIT Jodhpur campus"
-      class="iitj-img-cover hide-tablet"
-      loading="eager"
-      fetchPriority="high"
-    />
-    <SiteImg
-      src="A/6ae184cd350ae7d223ad97c5_span.pseudo-before%20(1).avif"
-      alt="IIT Jodhpur campus"
-      class="iitj-img-cover hide-desktop"
-      loading="eager"
-      fetchPriority="high"
     />
   </div>
   <div class="iitj-hero_overlay is-ai"></div>

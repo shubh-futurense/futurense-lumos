@@ -1,0 +1,72 @@
+---
+/**
+ * The hero photo of the IIT Jodhpur program pages: a wide photo on desktop and a tall one on
+ * tablets and phones. One <picture>, so each screen downloads only the photo it shows
+ * (two separate <img> tags would make phones download the desktop photo too, slowing the
+ * first paint). The desktop photo shows from 992px up, where Webflow's "hide-tablet" ends.
+ */
+import { getImage } from "astro:assets";
+
+interface Props {
+  /** Short CDN paths, as for SiteImg: "A/123_photo.avif". */
+  desktop: string;
+  mobile: string;
+  alt: string;
+}
+
+const { desktop, mobile, alt } = Astro.props;
+const local = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/cdn/*.{avif,jpg,jpeg,png,webp}",
+  { eager: true },
+);
+const asset = (src: string) => {
+  const file = src.split("/").pop() ?? "";
+  const name = `${file.split("_")[0]}.${file.split(".").pop()?.toLowerCase()}`;
+  const found = local[`/src/assets/cdn/${name}`]?.default;
+  if (!found)
+    throw new Error(
+      `HeroPicture: ${src} has not been downloaded (npm run assets)`,
+    );
+  return found;
+};
+const wide = await getImage({
+  src: asset(desktop),
+  widths: [1280, 1600, 1920, 2400].filter((w) => w <= asset(desktop).width),
+  format: "webp",
+  quality: 80,
+});
+const tall = await getImage({
+  src: asset(mobile),
+  widths: [480, 640, 780, 1000].filter((w) => w <= asset(mobile).width),
+  format: "webp",
+  quality: 80,
+});
+---
+
+<picture class="iitj-hero_picture">
+  <source
+    media="(min-width: 992px)"
+    srcset={wide.srcSet.attribute}
+    sizes="100vw"
+  />
+  <img
+    src={tall.src}
+    srcset={tall.srcSet.attribute}
+    sizes="100vw"
+    alt={alt}
+    width={asset(mobile).width}
+    height={asset(mobile).height}
+    class="iitj-img-cover"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+</picture>
+
+<style is:global>
+  @layer components {
+    .iitj-hero_picture {
+      display: contents;
+    }
+  }
+</style>
