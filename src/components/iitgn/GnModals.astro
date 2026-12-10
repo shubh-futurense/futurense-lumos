@@ -1,0 +1,81 @@
+---
+/**
+ * Behaviour of the page's popups (Download Brochure, the phone button's contact card and the
+ * Leadership Council video), ported from the live page's modal script: any element with
+ * data-modal-trigger="<id>" opens <dialog data-modal-target="<id>">, with the same fade and
+ * slide-up (0.3s).
+ */
+---
+
+<script>
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+  const modals = new Map<string, { open: () => void }>();
+
+  document.querySelectorAll<HTMLDialogElement>("dialog.modal_dialog").forEach((modal) => {
+    const id = modal.dataset.modalTarget!;
+    const content = modal.querySelector<HTMLElement>(".modal_content");
+    const video = modal.querySelector<HTMLElement>(".youtube[data-embed]");
+    let last: HTMLElement | null = null;
+    let anims: Animation[] = [];
+
+    const play = (reverse: boolean) => {
+      anims.forEach((a) => a.cancel());
+      const opts = { duration: 300, easing: EASE, direction: reverse ? "reverse" : "normal" } as const;
+      anims = [
+        modal.animate([{ opacity: 0 }, { opacity: 1 }], opts),
+        ...(content ? [content.animate([{ translate: "0 6rem" }, { translate: "0 0" }], opts)] : []),
+      ];
+      return anims[0].finished;
+    };
+    const open = () => {
+      last = document.activeElement as HTMLElement;
+      document.documentElement.style.overflow = "hidden";
+      if (video && !video.querySelector("img, iframe")) {
+        const img = new Image();
+        img.src = `https://img.youtube.com/vi/${video.dataset.embed}/sddefault.jpg`;
+        img.alt = "";
+        video.appendChild(img);
+      }
+      modal.showModal();
+      modal.querySelectorAll<HTMLElement>("[data-modal-scroll]").forEach((el) => (el.scrollTop = 0));
+      if (!reduce()) play(false);
+    };
+    const finish = () => {
+      modal.close();
+      document.documentElement.style.overflow = "";
+      // Stop the video when its popup closes.
+      if (video?.querySelector("iframe")) video.innerHTML = '<div class="play-button"></div>';
+      last?.focus();
+    };
+    const close = () => (reduce() ? finish() : play(true).then(finish, () => {}));
+
+    modal.addEventListener("cancel", (e) => (e.preventDefault(), close()));
+    modal.addEventListener("click", (e) => {
+      if ((e.target as Element).closest("[data-modal-close]")) {
+        e.preventDefault();
+        close();
+      }
+    });
+    video?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+      iframe.src = `https://www.youtube.com/embed/${video.dataset.embed}?rel=0&showinfo=0&autoplay=1`;
+      video.innerHTML = "";
+      video.appendChild(iframe);
+    });
+    modals.set(id, { open });
+  });
+
+  document.addEventListener("click", (e) => {
+    const trigger = (e.target as Element).closest<HTMLElement>("[data-modal-trigger]");
+    const modal = trigger && modals.get(trigger.dataset.modalTrigger!);
+    if (!modal) return;
+    e.preventDefault();
+    modal.open();
+  });
+  const fromLink = new URLSearchParams(location.search).get("modal-id");
+  if (fromLink) modals.get(fromLink)?.open();
+</script>

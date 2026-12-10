@@ -404,10 +404,40 @@ textarea.w-input, textarea.w-select { height: auto }
 @media screen and (max-width: 767px) { .item-slider_bullet_item { padding: .25rem } }
 .tab_button_item.is-active { opacity: 1 }
 .tab_button_item.is-active .tab_button_line { width: calc(100% * var(--progress, 1)); opacity: 1 }
+.read-more-content.is-collapsed { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden }
+.read-more-content.is-expanded { display: block; overflow: visible }
 .read-more-toggle.is-open .accordion_1_toggle_icon { transform: rotate(180deg) }
 
 .iitgn summary::-webkit-details-marker { display: none; }
 
 /* From the live page's custom code: links and form controls take their parent's colour and size. */
 :where(.iitgn) a, .iitgn .w-input, .iitgn .w-select, .iitgn .w-tab-link, .iitgn .w-nav-link, .iitgn .w-nav-brand, .iitgn .w-dropdown-toggle, .iitgn .w-dropdown-link { color: inherit; text-decoration: inherit; font-size: inherit; }
+}
+
+/* Lenis smooth scrolling (node_modules/lenis/dist/lenis.css), used by src/scripts/iitj-de/smooth-scroll.ts. */
+@layer components {
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition: overflow 1ms allow-discrete;
+}
 }

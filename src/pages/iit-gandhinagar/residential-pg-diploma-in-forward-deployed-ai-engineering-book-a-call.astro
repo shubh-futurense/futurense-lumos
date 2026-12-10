@@ -29,6 +29,8 @@ import GnTracks from "@/components/iitgn/GnTracks.astro";
 import GnFooter from "@/components/iitgn/GnFooter.astro";
 import GnBrochureModal from "@/components/iitgn/GnBrochureModal.astro";
 import GnContactModal from "@/components/iitgn/GnContactModal.astro";
+import GnWhatsApp from "@/components/iitgn/GnWhatsApp.astro";
+import GnModals from "@/components/iitgn/GnModals.astro";
 import GnDivider from "@/components/iitgn/GnDivider.astro";
 import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
 ---
@@ -45,6 +47,7 @@ import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
   schema={iitgnSchema}
 >
   <div class="page-wrapper">
+    <GnWhatsApp />
     <GnNav />
     <div class="section_lines_entire_height"><div class="padding-global"><div class="container-large z-index-2"><div class="flex-hori-space-btw"><div class="line-full-height-page"></div><div class="line-full-height-page right"></div></div></div></div></div>
     <div class="main-wrapper">
@@ -81,6 +84,7 @@ import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
   <Fragment slot="end">
     <GnBrochureModal />
     <GnContactModal />
+    <GnModals />
   </Fragment>
 </ProgramLayout>
 

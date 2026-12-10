@@ -14,6 +14,45 @@
 <path d="M22 12.0611C22 6.50451 17.5229 2 12 2C6.47715 2 2 6.50451 2 12.0611C2 17.0828 5.65684 21.2452 10.4375 22V14.9694H7.89844V12.0611H10.4375V9.84452C10.4375 7.32296 11.9305 5.93012 14.2146 5.93012C15.3088 5.93012 16.4531 6.12663 16.4531 6.12663V8.60261H15.1922C13.95 8.60261 13.5625 9.37822 13.5625 10.1739V12.0611H16.3359L15.8926 14.9694H13.5625V22C18.3432 21.2452 22 17.083 22 12.0611Z" fill="CurrentColor"></path>
 </svg></div></a></div></div></div></div></div></div></footer></div>
 
+<script>
+  // "Need Help?" card in the footer: opens and closes with a short animation.
+  const card = document.querySelector<HTMLElement>(
+    '.support-popup_card.is-absolute[data-help-popup="card"]',
+  );
+  const trigger = document.querySelector<HTMLElement>(
+    '[data-help-popup="trigger"]',
+  );
+  const closeBtn = document.querySelector<HTMLElement>(
+    '[data-help-popup="close"]',
+  );
+  if (card && trigger && closeBtn) {
+    card.setAttribute("data-state", "closed");
+    trigger.setAttribute("role", "button");
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (card.getAttribute("data-state") === "open") return;
+      card.style.display = "block";
+      card.setAttribute("data-state", "open");
+    });
+    closeBtn.addEventListener("click", () => {
+      if (card.getAttribute("data-state") !== "open") return;
+      const finish = () => {
+        card.setAttribute("data-state", "closed");
+        card.style.display = "none";
+      };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return finish();
+      card.animate(
+        [
+          { opacity: 1, transform: "none" },
+          { opacity: 0, transform: "translateY(0.75rem) scale(0.98)" },
+        ],
+        { duration: 200, easing: "ease-in" },
+      ).onfinish = finish;
+    });
+  }
+</script>
+
 <style is:global>
   @layer components {
     @keyframes helpCardIn {

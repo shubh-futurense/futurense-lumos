@@ -1,0 +1,39 @@
+---
+
+---
+
+<div class="whatsapp-cta-fixed"><a id="whatsapp-link" data-phone="919340741589" href="#" class="w-inline-block"><img src="https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/69d1e2cee66523c3655adb69_WhatsApp.svg" alt="" class="full-width-height" loading="lazy" decoding="async"></a></div>
+
+<script>
+  // Opens WhatsApp with a message that includes this page's link, as on the live page.
+  const link = document.getElementById("whatsapp-link");
+  link?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const text = encodeURIComponent(`Hi! I want to know more about the program\nPage: ${location.href}`);
+    location.href = `https://api.whatsapp.com/send?phone=${link.dataset.phone}&text=${text}`;
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .whatsapp-cta-fixed {
+      z-index: 1000;
+      width: 3.5rem;
+      height: 3.5rem;
+      transition: all .2s;
+      position: fixed;
+      inset: auto 1rem 1rem auto
+    }
+    .whatsapp-cta-fixed:hover {
+      transform: scale(1.1)
+    }
+    @media screen and (max-width: 767px) {
+      .whatsapp-cta-fixed {
+        width: 3rem;
+        height: 3rem;
+        bottom: 5rem;
+        right: .5rem
+      }
+    }
+  }
+</style>

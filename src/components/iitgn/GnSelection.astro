@@ -4,6 +4,29 @@
 
 <section id="bridge-course" class="section_gandhinagar"><div class="padding-global padding-section-medium"><div class="container-large z-index-2"><div class="section_divider-gandhinagar-ot"><div class="padding-global"><div class="container-large z-index-2"></div></div></div><div class="w-layout-grid grid-2-col _1-col-mobile _0rem-mobile"><div class="track_card_gandhinagar remove-bottom-margin"><div class="content"><div class="margin-bottom margin-tiny"><div class="text-style-allcaps"><div class="text-size-medium text-weight-bold text-gradient-gandhinagar">EARN YOUR SEAT THROUGH AINPT</div></div></div><div class="margin-bottom margin-small"><h2 class="heading-style-h1 font-fraunces text-wrap-pretty">One Exam. One Interview. <span class="text-gradient-gandhinagar"><br>100 Seats Per Class.</span></h2></div><div class="margin-bottom margin-small"><p class="text-color-5">AINPT, the All India National Proficiency Test, is how you qualify. No JEE, no GATE. It tests technical aptitude, problem-solving, and reasoning under pressure. 120 minutes, no shortcuts.</p></div><div class="section_divider-gandhinagar-ot"><div class="padding-global"><div class="container-large z-index-2"></div></div></div><div class="spacer-global w-variant-65fcf1bc-d118-466a-e372-85788bea3427"></div><p class="text-size-large text-weight-medium">Every person in your cohort cleared the same bar you did. That changes the quality of every conversation, every project, and every late-night sprint.</p><div class="spacer-global w-variant-d5a93169-e0c1-fb1d-3d19-ac1d72dc96d0"></div><p class="text-color-5">Visit <a href="https://www.iitgncdf.com/" target="_blank" class="text-weight-bold text-purple-pink">www.iitgncdf.com</a> for test details.</p><div class="margin-top margin-small"><a class="button w-variant-36b2ce33-1ff9-ad73-c121-a19c43276fe5 w-button" data-phone="" href="#header" data-modal-trigger="modal-brochure" data-button="">Download Brochure</a></div></div></div><div class="track_card_gandhinagar"><div class="layout121_content-right"><div class="layout121_timeline-wrapper"><div class="layout121_progress-bar-wrapper"><div class="layout121_progress-bar"></div></div><div class="layout121_timeline-step-wrapper"><div class="w-layout-grid layout121_timeline-step"><div class="layout121_timeline-left"><div class="layout121_timeline-icon-wrapper"><div class="number_wrap_gandhi light"><div class="text-size-small">01</div></div></div></div><div class="layout121_timeline-right"><div class="margin-bottom margin-tiny"><div class="text-style-allcaps"><h3 class="text-size-small text-color-6">Step 1</h3></div></div><div class="margin-bottom margin-tiny"><h3 class="heading-style-h4 font-fraunces">Apply online</h3></div><p class="text-color-6">Submit your application and documents.</p></div></div><div class="w-layout-grid layout121_timeline-step"><div class="layout121_timeline-left"><div class="layout121_timeline-icon-wrapper"><div class="number_wrap_gandhi light"><div class="text-size-small">02</div></div></div></div><div class="layout121_timeline-right"><div class="margin-bottom margin-tiny"><div class="text-style-allcaps"><h3 class="text-size-small text-color-6">Step 2</h3></div></div><div class="margin-bottom margin-tiny"><h3 class="heading-style-h4 font-fraunces">AINPT exam</h3></div><p class="text-color-6">120 minutes.</p></div></div><div class="w-layout-grid layout121_timeline-step"><div class="layout121_timeline-left"><div class="layout121_timeline-icon-wrapper"><div class="number_wrap_gandhi light"><div class="text-size-small">03</div></div></div></div><div class="layout121_timeline-right"><div class="margin-bottom margin-tiny"><div class="text-style-allcaps"><h3 class="text-size-small text-color-6">Step 3</h3></div></div><div class="margin-bottom margin-tiny"><h3 class="heading-style-h4 font-fraunces">Panel interview</h3></div><p class="text-color-6">Industry mentors assess capability and hunger, followed by an interaction with an IIT Gandhinagar faculty member.</p></div></div><div class="w-layout-grid layout121_timeline-step"><div class="layout121_timeline-left"><div class="layout121_timeline-icon-wrapper"><div class="number_wrap_gandhi light"><div class="text-size-small">04</div></div></div></div><div class="layout121_timeline-right"><div class="margin-bottom margin-tiny"><div class="text-style-allcaps"><h3 class="text-size-small text-color-6">Step 4</h3></div></div><div class="margin-bottom margin-tiny"><h3 class="heading-style-h4 font-fraunces">Offer</h3></div><p class="text-color-6">Issued by IIT Gandhinagar. Confirm your seat, and begin.</p></div></div></div></div></div></div></div><div class="section_divider-gandhinagar-ot"><div class="padding-global"><div class="container-large z-index-2"></div></div></div></div></div></section>
 
+<script>
+  // Selection steps: the purple line down the timeline fills as you scroll past it
+  // (a Webflow scroll interaction on the live page).
+  const wrap = document.querySelector<HTMLElement>(".layout121_timeline-wrapper");
+  const bar = wrap?.querySelector<HTMLElement>(".layout121_progress-bar");
+  if (wrap && bar) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const top = wrap.getBoundingClientRect().top;
+      // Starts when the timeline's top passes 57% of the screen height, full 52% of a screen later.
+      const p = (innerHeight * 0.567 - top) / (innerHeight * 0.52);
+      bar.style.height = `${Math.min(Math.max(p, 0), 1) * 100}%`;
+    };
+    const onScroll = () => (frame ||= requestAnimationFrame(update));
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) addEventListener("scroll", onScroll, { passive: true });
+      else removeEventListener("scroll", onScroll);
+      update();
+    }).observe(wrap);
+  }
+</script>
+
 <style is:global>
   @layer components {
     .number_wrap_gandhi.light {
