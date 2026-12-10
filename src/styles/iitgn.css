@@ -12,7 +12,10 @@
 @font-face { font-family: "SF Pro Display Bold"; src: url("../assets/fonts/sf-pro-700.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 @layer components {
-body.iitgn { background-color: var(--color-scheme-1--background); font-family: var(--_typography---font-styles--body); color: var(--color-scheme-1--text); font-size: 1rem; line-height: 1.5; }
+/* The white page colour sits on <html>, as with Webflow (where the body's colour moves to the canvas),
+   so backgrounds placed behind the page (z-index below 0, like the campus video) stay visible. */
+html:has(body.iitgn) { background-color: #fff; }
+body.iitgn { background-color: transparent; font-family: var(--_typography---font-styles--body); color: var(--color-scheme-1--text); font-size: 1rem; line-height: 1.5; }
 
 .iitgn {
 --_button-style---background-hover: var(--button-primary--background-hover);
