@@ -74,6 +74,9 @@ body.iitgn { background-color: var(--color-scheme-1--background); font-family: v
 --_typography---font-styles--body: "SF Pro Display Regular", Arial, sans-serif;
 --_typography---font-styles--heading-light: "SF Pro Display Medium", Arial, sans-serif;
 --_typography---font-styles--heading: "SF Pro Display Bold", Arial, sans-serif;
+--_typography---letter-spacing--0-01em: -.01em;
+--_typography---letter-spacing--0-02em: -.02em;
+--_typography---line-height--1-1: 1.1;
 --_typography---line-height--1-2: 1.2;
 --_typography---line-height--1-3: 1.3;
 --_typography---line-height--1-4: 1.4;
@@ -85,7 +88,6 @@ body.iitgn { background-color: var(--color-scheme-1--background); font-family: v
 --_ui-styles---radius--small: var(--_size---0-25rem);
 --_ui-styles---stroke--border-width-2-px: 2px;
 --_ui-styles---stroke--divider-width: 1px;
---accordion_1--padding: 1rem;
 --button-primary--background-hover: var(--_primitives---colors--black);
 --button-primary--background: var(--_primitives---colors--primary-600);
 --button-primary--border-hover: var(--button-primary--background-hover);
@@ -424,6 +426,17 @@ textarea.w-input, textarea.w-select { height: auto }
 .read-more-toggle.is-open .accordion_1_toggle_icon { transform: rotate(180deg) }
 
 .iitgn summary::-webkit-details-marker { display: none; }
+
+/* Element rules from the live page's custom code. */
+.iitgn :is(section, header) { position: relative !important; }
+.iitgn select { -webkit-appearance: none; }
+.iitgn { --accordion_1--padding: 1rem; --accordion_1--transition: 0.6s cubic-bezier(0.625, 0.05, 0, 1); }
+html:has(body.iitgn) { interpolate-size: allow-keywords; }
+.iitgn details::details-content { block-size: 0; transition: block-size var(--accordion_1--transition) allow-discrete, content-visibility var(--accordion_1--transition) allow-discrete; }
+.iitgn details[open]::details-content { block-size: auto; }
+.iitgn [data-accordion="icon"] { display: inline-block; transition: transform 0.6s cubic-bezier(0.625, 0.05, 0, 1); }
+.iitgn details[open] [data-accordion="icon"] { transform: rotate(180deg); }
+.iitgn [tabindex]:focus-visible, .iitgn input[type="file"]:focus-visible { outline: 0.125rem solid #4d65ff; outline-offset: 0.125rem; }
 
 /* From the live page's custom code: links and form controls take their parent's colour and size. */
 :where(.iitgn) a, .iitgn .w-input, .iitgn .w-select, .iitgn .w-tab-link, .iitgn .w-nav-link, .iitgn .w-nav-brand, .iitgn .w-dropdown-toggle, .iitgn .w-dropdown-link { color: inherit; text-decoration: inherit; font-size: inherit; }
