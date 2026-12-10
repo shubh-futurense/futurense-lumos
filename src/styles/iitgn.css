@@ -15,7 +15,7 @@
 /* The white page colour sits on <html>, as with Webflow (where the body's colour moves to the canvas),
    so backgrounds placed behind the page (z-index below 0, like the campus video) stay visible. */
 html:has(body.iitgn) { background-color: #fff; }
-body.iitgn { background-color: transparent; font-family: var(--_typography---font-styles--body); color: var(--color-scheme-1--text); font-size: 1rem; line-height: 1.5; }
+body.iitgn { background-color: transparent; letter-spacing: normal; text-transform: none; text-wrap: wrap; font-weight: 400; font-family: var(--_typography---font-styles--body); color: var(--color-scheme-1--text); font-size: 1rem; line-height: 1.5; }
 
 .iitgn {
 --_button-style---background-hover: var(--button-primary--background-hover);
@@ -113,7 +113,8 @@ body.iitgn { background-color: transparent; font-family: var(--_typography---fon
 :where(.iitgn) img { user-select: auto; }
 .iitgn :is(img, video, canvas) { overflow: clip !important; }
 :where(.iitgn) :is(svg, picture, video, canvas) { display: inline; max-width: none; }
-:where(.iitgn) p { text-wrap: wrap; }
+:where(.iitgn) p { text-wrap: inherit; }
+:where(.iitgn) :is(h1, h2, h3, h4, h5, h6) { text-transform: inherit; letter-spacing: inherit; text-wrap: inherit; }
 :where(.iitgn) :is(ul, ol) { list-style: revert; }
 
 :where(.iitgn) details, :where(.iitgn) footer, :where(.iitgn) header, :where(.iitgn) nav, :where(.iitgn) section, :where(.iitgn) summary { display: block }
