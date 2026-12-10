@@ -1,0 +1,22 @@
+---
+import GnLeadForm from "@/components/iitgn/GnLeadForm.astro";
+---
+
+<dialog data-modal-target="modal-brochure" data-show-in-designer="false" class="modal_dialog"><div class="modal_inner"><div data-modal-close="" class="modal_backdrop"></div><div class="modal_content w-variant-b1435fca-56ec-668f-bd8b-4067700c8a9c"><div class="modal_close"><div data-modal-close=" " autofocus=" " data-button=" " class="button_close_wrap"><div aria-hidden="true" class="button_close_icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 26 26" fill="none" aria-hidden="true" class="u-svg"><path d="M2 2L24.6274 24.6274" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path><path d="M2 25L24.6274 2.37258" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></div><div class="clickable_wrap u-cover-absolute"><a target="" href="#" class="clickable_link w-inline-block"></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Close</span></button></div></div></div><div data-modal-scroll="" class="modal_scroll w-variant-b1435fca-56ec-668f-bd8b-4067700c8a9c"><div class="modal_slot"><div class="content"><div class="margin-bottom margin-xsmall"><div class="text-align-center"><h2 class="heading-style-h4 text-weight-semibold">Download Brochure</h2></div></div><GnLeadForm variant="brochure" redirect="https://futurense-assets.s3.ap-south-1.amazonaws.com/brochures/IITG+-+PG+Diploma+in+Forward+Deployed+AI+Engineering.pdf" /></div></div></div></div></div></dialog>
+
+<style is:global>
+  @layer components {
+    .button.blue-full {
+      border-color: var(--_primitives---colors--blue);
+      background-color: var(--_primitives---colors--blue);
+      width: 100%
+    }
+    .button.blue-full:hover {
+      border-color: var(--_primitives---colors--black);
+      background-color: var(--_primitives---colors--black)
+    }
+    .form_field-2col._1-clmn {
+      grid-template-columns: 1fr
+    }
+  }
+</style>

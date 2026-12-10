@@ -1,0 +1,74 @@
+---
+import SiteImg from "@/components/media/SiteImg.astro";
+---
+
+<section class="section_gandhinagar text-color-white z-index-7"><div class="spacer-global w-variant-65fcf1bc-d118-466a-e372-85788bea3427 w-node-_086987c4-6ca5-a288-170a-d0e17f40c887-7f40c887"></div><div class="padding-global padding-section-large"><div class="container-large z-index-2"><div class="text-align-center"><div class="max-width-medium align-center"><div class="margin-bottom margin-xsmall"><h1 class="heading-style-h1 font-fraunces">About <span class="text-color-gradient gandhi">IIT Gandhinagar</span></h1></div><p class="text-size-medium">Founded in 2008. 400 acres on the Sabarmati. India's first 5-star GRIHA-LD campus. Known for pioneering liberal arts in engineering, deep interdisciplinary research, and a faculty-to-student ratio among the best in the IIT system. Located at the doorstep of GIFT City, India's emerging centre for AI, fintech, and global capability.</p></div></div></div></div><div class="header_background-image-wrapper"><div class="image-overlay-layer"></div><div class="image-overlay-layer w-variant-52d9ba06-27a1-5d47-f295-d2c8ef42ed3f"></div><SiteImg src="A/6908a560730c80642c0314d4_IIT%20Gandhinagar%20Campus%20sm.avif" alt="" class="header_background-image" /></div><div class="spacer-global w-variant-dc0e7bef-b621-73b5-6509-b31286152494 w-node-_086987c4-6ca5-a288-170a-d0e17f40c887-7f40c887"></div><SiteImg src="A/6a8a02d0c97c1b69e6d74bde_Group%201597885102.png" alt="" class="nirf-gandhinagar" transparent /></section>
+
+<style is:global>
+  @layer components {
+    .padding-section-large {
+      padding-top: 7rem;
+      padding-bottom: 7rem
+    }
+    .image-overlay-layer {
+      z-index: 1;
+      background-image: linear-gradient(#00000080, #00000080);
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0%
+    }
+    .image-overlay-layer:where(.w-variant-52d9ba06-27a1-5d47-f295-d2c8ef42ed3f) {
+      opacity: .8;
+      background-image: linear-gradient(90deg, #17123b 30%, #11072700)
+    }
+    .header_background-image-wrapper {
+      z-index: 0;
+      position: absolute;
+      inset: 0%;
+      overflow: hidden
+    }
+    .header_background-image {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0%
+    }
+    .text-color-gradient.purple {
+      -webkit-text-fill-color: transparent;
+      background-image: linear-gradient(#c7aeff, #7543e3);
+      -webkit-background-clip: text;
+      background-clip: text
+    }
+    .text-color-gradient.gandhi {
+      color: #c4b5fd
+    }
+    .section_gandhinagar.text-color-white.z-index-7 {
+      z-index: 7
+    }
+    .nirf-gandhinagar {
+      position: absolute;
+      inset: auto -1rem 30% auto
+    }
+    @media screen and (max-width: 991px) {
+      .padding-section-large {
+        padding-top: 6rem;
+        padding-bottom: 6rem
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .padding-section-large {
+        padding-top: 4rem;
+        padding-bottom: 4rem
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .nirf-gandhinagar {
+        max-height: 4rem;
+        bottom: 5%
+      }
+    }
+  }
+</style>

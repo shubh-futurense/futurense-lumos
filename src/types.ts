@@ -19,4 +19,6 @@ export interface SeoProps {
    * another way is sent to this path instead (e.g. the book-a-call page).
    */
   leadOnly?: string;
+  /** Meta (Facebook) pixel ID, for pages whose live version has one. */
+  metaPixel?: string;
 }

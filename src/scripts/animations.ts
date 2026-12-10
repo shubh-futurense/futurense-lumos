@@ -38,5 +38,10 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
 const whenIdle = (fn: () => void) =>
   'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300);
 const loadMotion = () => whenIdle(() => import('./motion.ts'));
-if (document.readyState === 'complete') loadMotion();
-else window.addEventListener('load', loadMotion, { once: true });
+// Pages that bring their own scripts (chrome={false} program pages) have none of the parts
+// motion.ts drives, so they skip it and its GSAP download.
+const needsMotion = !document.body.matches('.program-page') || document.querySelector('[data-back-to-top], [data-marquee]');
+if (needsMotion) {
+  if (document.readyState === 'complete') loadMotion();
+  else window.addEventListener('load', loadMotion, { once: true });
+}

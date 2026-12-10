@@ -28,6 +28,8 @@ const FONTS = [
   ["inter-500.woff2", "A/6adb25412c596b9da90a2e81_Inter_24pt-Medium.ttf"],
   ["inter-600.woff2", "A/6adb2541e28a6d2a3f5266f1_Inter_24pt-SemiBold.ttf"],
   ["inter-700.woff2", "A/6adb2541ce021a2f5667e019_Inter_24pt-Bold.ttf"],
+  // Fraunces, the heading font of the IIT Gandhinagar page
+  ["fraunces-400.woff2", "A/69ca0606930ff7a06d08a1c7_Fraunces_72pt-Regular.ttf"],
 ];
 
 // Basic Latin, Latin-1, general punctuation and the rupee sign: everything the copy uses.
