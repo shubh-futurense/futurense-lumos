@@ -110,7 +110,8 @@ body.iitgn { background-color: transparent; font-family: var(--_typography---fon
 
 /* Undo the site-wide reset (src/styles/base.css) where it differs from the browser defaults Webflow builds on. */
 :where(.iitgn) img, :where(.iitgn) video { width: auto; }
-:where(.iitgn) img { overflow: visible; user-select: auto; }
+:where(.iitgn) img { user-select: auto; }
+.iitgn :is(img, video, canvas) { overflow: clip !important; }
 :where(.iitgn) :is(svg, picture, video, canvas) { display: inline; max-width: none; }
 :where(.iitgn) p { text-wrap: wrap; }
 :where(.iitgn) :is(ul, ol) { list-style: revert; }
