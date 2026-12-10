@@ -3,7 +3,7 @@
 name: Snapshot live pages
 on:
   push:
-    branches: [main, iitgn]
+    branches: [main]
     paths: [scripts/snapshot-urls.txt]
   workflow_dispatch:
 permissions:

@@ -3,9 +3,6 @@
 name: Fetch assets
 on:
   workflow_dispatch:
-  push:
-    branches: [iitgn]
-    paths: ["src/components/**", "src/pages/**", "scripts/fetch-assets.mjs"]
 permissions:
   contents: write
 jobs:
