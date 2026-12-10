@@ -1,0 +1,32 @@
+---
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import ProgramThankYou from "@/components/content/ProgramThankYou.astro";
+
+// Shown after the lead form on the IIT Gandhinagar residential PG Diploma in Forward Deployed AI Engineering page.
+const thanks = {
+  title: "Don’t want to wait for a call back? Get your application started right away",
+  brochure: "https://futurense-assets.s3.ap-south-1.amazonaws.com/brochures/IITG+-+PG+Diploma+in+AI-ML+%26+Agentic+AI+Engineering.pdf",
+  whatsapp: "919340741589",
+  phone: "08065006389",
+  apply: "https://applications.futurense.com/signup?program_code=IITGN-PGD&team_code=iitg3xm",
+  video: { youtube: "OrSb9LJQCTs", image: "https://img.youtube.com/vi/OrSb9LJQCTs/sddefault.jpg" },
+  videoAlt: "IIT Gandhinagar PG Diploma",
+};
+---
+
+<ProgramLayout
+  title="Residential PG Diploma in AI-ML & Agentic AI Engineering | IIT Gandhinagar | Book a Call Thank You"
+  description="6-month residential PG Diploma at IIT Gandhinagar. 600+ hours of AI-ML & Agentic AI training. IIT faculty. 100% placement support. 60 seats. Apply now."
+  exactTitle
+  noindex
+  leadOnly="/iit-gandhinagar/residential-pg-diploma-in-forward-deployed-ai-engineering-book-a-call"
+  conversion="AW-16634577510/1stoCJO-reEcEOaE_vs9"
+  metaPixel="860966013160133"
+  logo="A/6a902408bfb73436bc0e5367_iitgnlogo.svg"
+  footerLogo="A/68db5ce6bff059f373101230_IIT_Gandhinagar%20white.svg"
+  phone={thanks.phone}
+  navTheme="dark"
+  applyHref={thanks.apply}
+>
+  <ProgramThankYou thanks={thanks} />
+</ProgramLayout>
