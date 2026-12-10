@@ -103,6 +103,13 @@ body.iitgn { background-color: var(--color-scheme-1--background); font-family: v
 --text-link--text: var(--color-scheme-1--text);
 }
 
+/* Undo the site-wide reset (src/styles/base.css) where it differs from the browser defaults Webflow builds on. */
+:where(.iitgn) img, :where(.iitgn) video { width: auto; }
+:where(.iitgn) img { overflow: visible; user-select: auto; }
+:where(.iitgn) :is(svg, picture, video, canvas) { display: inline; max-width: none; }
+:where(.iitgn) p { text-wrap: wrap; }
+:where(.iitgn) :is(ul, ol) { list-style: revert; }
+
 :where(.iitgn) details, :where(.iitgn) footer, :where(.iitgn) header, :where(.iitgn) nav, :where(.iitgn) section, :where(.iitgn) summary { display: block }
 :where(.iitgn) video { vertical-align: baseline; display: inline-block }
 :where(.iitgn) a { background-color: #0000 }
