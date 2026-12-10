@@ -1,0 +1,89 @@
+---
+/**
+ * IIT Gandhinagar: residential PG Diploma in Forward Deployed AI Engineering (book a call).
+ * Rebuilt from the live Webflow page
+ * (futurense.com/iit-gandhinagar/residential-pg-diploma-in-forward-deployed-ai-engineering-book-a-call).
+ * Each section is a component in src/components/iitgn/ carrying its own styles and scripts;
+ * styles shared between sections are in src/styles/iitgn.css.
+ */
+import "@/styles/iitgn.css";
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import GnNav from "@/components/iitgn/GnNav.astro";
+import GnHero from "@/components/iitgn/GnHero.astro";
+import GnFoundation from "@/components/iitgn/GnFoundation.astro";
+import GnProgramme from "@/components/iitgn/GnProgramme.astro";
+import GnWalkAway from "@/components/iitgn/GnWalkAway.astro";
+import GnJourney from "@/components/iitgn/GnJourney.astro";
+import GnOutcomes from "@/components/iitgn/GnOutcomes.astro";
+import GnCampus from "@/components/iitgn/GnCampus.astro";
+import GnSelection from "@/components/iitgn/GnSelection.astro";
+import GnFaculty from "@/components/iitgn/GnFaculty.astro";
+import GnCompanies from "@/components/iitgn/GnCompanies.astro";
+import GnFees from "@/components/iitgn/GnFees.astro";
+import GnCertificate from "@/components/iitgn/GnCertificate.astro";
+import GnFlc from "@/components/iitgn/GnFlc.astro";
+import GnFlcVideo from "@/components/iitgn/GnFlcVideo.astro";
+import GnAbout from "@/components/iitgn/GnAbout.astro";
+import GnFaq from "@/components/iitgn/GnFaq.astro";
+import GnTracks from "@/components/iitgn/GnTracks.astro";
+import GnFooter from "@/components/iitgn/GnFooter.astro";
+import GnBrochureModal from "@/components/iitgn/GnBrochureModal.astro";
+import GnContactModal from "@/components/iitgn/GnContactModal.astro";
+import GnDivider from "@/components/iitgn/GnDivider.astro";
+import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
+---
+
+<ProgramLayout
+  title={"Residential AI PG Diploma in AI-ML & Agentic AI Engineering | IIT Gandhinagar | Book a Call"}
+  description={"Fully residential 5.5-month PG Diploma in AI-ML & Agentic AI Engineering by IIT Gandhinagar. 500+ hours of contact and project work, 60 seats per class, built on Forward Deployed AI Engineering practice. Apply now."}
+  image="https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/6a9bc9b5a79b9386ecd611d4_IIT%20Gandhinagar%20-%20Residential%20PG%20Diploma%20in%20AI-ML%20%26%20Agentic%20AI%20Engineering%20OG%202.jpg"
+  exactTitle
+  noindex
+  chrome={false}
+  bodyClass="iitgn"
+  metaPixel="860966013160133"
+  schema={iitgnSchema}
+>
+  <div class="page-wrapper">
+    <GnNav />
+    <div class="section_lines_entire_height"><div class="padding-global"><div class="container-large z-index-2"><div class="flex-hori-space-btw"><div class="line-full-height-page"></div><div class="line-full-height-page right"></div></div></div></div></div>
+    <div class="main-wrapper">
+      <GnHero />
+      <GnDivider />
+      <GnFoundation />
+      <GnDivider />
+      <GnProgramme />
+      <GnDivider />
+      <GnWalkAway />
+      <GnDivider />
+      <GnJourney />
+      <GnDivider />
+      <GnOutcomes />
+      <GnDivider />
+      <GnCampus />
+      <GnDivider />
+      <GnSelection />
+      <GnDivider />
+      <GnFaculty />
+      <GnDivider />
+      <GnCompanies />
+      <GnDivider />
+      <GnFees />
+      <GnCertificate />
+      <GnFlc />
+      <GnFlcVideo />
+      <GnAbout />
+      <GnFaq />
+      <GnTracks />
+    </div>
+  </div>
+  <GnFooter slot="footer" />
+  <Fragment slot="end">
+    <GnBrochureModal />
+    <GnContactModal />
+  </Fragment>
+</ProgramLayout>
+
+<script>
+  import "@/scripts/iitj-de/smooth-scroll.ts";
+</script>

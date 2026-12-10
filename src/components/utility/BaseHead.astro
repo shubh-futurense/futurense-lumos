@@ -18,6 +18,7 @@ const {
   exactTitle = false,
   conversion,
   leadOnly,
+  metaPixel,
 } = Astro.props;
 const leadOnlyUrl = leadOnly ? withBase(leadOnly.replace(/^\//, "")) : null;
 
@@ -78,5 +79,5 @@ const socialImage = new URL(image, Astro.site);
 )}
 
 <!-- Google Ads, Analytics, Tag Manager and Clarity (live domains only) -->
-<Tracking conversion={conversion} />
+<Tracking conversion={conversion} metaPixel={metaPixel} />
 <meta name="generator" content={Astro.generator} />
