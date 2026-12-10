@@ -1,0 +1,29 @@
+---
+/**
+ * The hero's background photo. Webflow hides it on phones (hide-mobile-landscape) but phones still
+ * downloaded it; a <picture> whose only real source starts at 768px means phones download nothing.
+ */
+import { heroBg, HERO_BG_MEDIA, HERO_BG_SIZE } from "./gn-hero-image.ts";
+const bg = await heroBg();
+---
+
+<picture class="gn-hero-bg">
+  <source media={HERO_BG_MEDIA} srcset={bg.srcSet.attribute} sizes="100vw" />
+  <img
+    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+    alt=""
+    width={HERO_BG_SIZE.width}
+    height={HERO_BG_SIZE.height}
+    class="bg-image-gandhinagar hide-mobile-landscape"
+    fetchpriority="high"
+    decoding="async"
+  />
+</picture>
+
+<style is:global>
+  @layer components {
+    .gn-hero-bg {
+      display: contents;
+    }
+  }
+</style>

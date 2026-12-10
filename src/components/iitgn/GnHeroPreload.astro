@@ -1,0 +1,9 @@
+---
+/** Head links for the first screen: the hero photo (768px and up) and the heading font (the SF Pro weights are small enough to sit inline in the CSS). */
+import { heroBg, HERO_BG_MEDIA } from "./gn-hero-image.ts";
+import fraunces from "@/assets/fonts/fraunces-400.woff2?url";
+const bg = await heroBg();
+---
+
+<link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
+<link rel="preload" as="image" type="image/webp" imagesrcset={bg.srcSet.attribute} imagesizes="100vw" media={HERO_BG_MEDIA} fetchpriority="high" />

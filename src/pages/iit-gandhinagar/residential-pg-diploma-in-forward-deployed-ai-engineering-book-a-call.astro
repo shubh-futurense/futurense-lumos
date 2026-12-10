@@ -29,6 +29,7 @@ import GnTracks from "@/components/iitgn/GnTracks.astro";
 import GnFooter from "@/components/iitgn/GnFooter.astro";
 import GnBrochureModal from "@/components/iitgn/GnBrochureModal.astro";
 import GnContactModal from "@/components/iitgn/GnContactModal.astro";
+import GnHeroPreload from "@/components/iitgn/GnHeroPreload.astro";
 import GnWhatsApp from "@/components/iitgn/GnWhatsApp.astro";
 import GnModals from "@/components/iitgn/GnModals.astro";
 import GnDivider from "@/components/iitgn/GnDivider.astro";
@@ -46,6 +47,7 @@ import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
   metaPixel="860966013160133"
   schema={iitgnSchema}
 >
+  <GnHeroPreload slot="head" />
   <div class="page-wrapper">
     <GnWhatsApp />
     <GnNav />
