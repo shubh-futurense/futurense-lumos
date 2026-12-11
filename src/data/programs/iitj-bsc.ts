@@ -77,7 +77,7 @@ export const iitjBsc = {
     },
     {
       "label": "Application Deadline",
-      "value": "14th November, 2026",
+      "value": "12th December, 2026",
       "desktop": true
     },
     {
