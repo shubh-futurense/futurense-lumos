@@ -10,7 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 type Scroller = { scrollTo: (target: number) => void };
 let lenis: Scroller | null = null;
 if (window.matchMedia('(pointer: fine)').matches) {
-  Promise.all([import('lenis'), import('lenis/dist/lenis.css')]).then(([{ default: Lenis }]) => {
+  // Lenis's few CSS rules live in src/styles/base.css: importing lenis/dist/lenis.css here made the
+  // build emit a stylesheet the browser then failed to preload, which stopped smooth scrolling.
+  import('lenis').then(({ default: Lenis }) => {
     const smooth = new Lenis({ anchors: { offset: -80 } });
     smooth.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => smooth.raf(time * 1000));

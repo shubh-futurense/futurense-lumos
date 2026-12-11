@@ -679,3 +679,29 @@ h6,
 
 /* Text trim */
 /* Text trim is off: futurense.com keeps the natural line spacing around text */
+
+/* Lenis smooth scrolling (node_modules/lenis/dist/lenis.css), used by src/scripts/motion.ts. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition: overflow 1ms allow-discrete;
+}
