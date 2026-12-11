@@ -31,6 +31,7 @@ import GnBrochureModal from "@/components/iitgn/GnBrochureModal.astro";
 import GnContactModal from "@/components/iitgn/GnContactModal.astro";
 import GnHeroPreload from "@/components/iitgn/GnHeroPreload.astro";
 import GnWhatsApp from "@/components/iitgn/GnWhatsApp.astro";
+import GnMobileCta from "@/components/iitgn/GnMobileCta.astro";
 import GnModals from "@/components/iitgn/GnModals.astro";
 import GnDivider from "@/components/iitgn/GnDivider.astro";
 import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
@@ -41,7 +42,6 @@ import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
   description={"Fully residential 5.5-month PG Diploma in AI-ML & Agentic AI Engineering by IIT Gandhinagar. 500+ hours of contact and project work, 60 seats per class, built on Forward Deployed AI Engineering practice. Apply now."}
   image="https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/6a9bc9b5a79b9386ecd611d4_IIT%20Gandhinagar%20-%20Residential%20PG%20Diploma%20in%20AI-ML%20%26%20Agentic%20AI%20Engineering%20OG%202.jpg"
   exactTitle
-  noindex
   chrome={false}
   bodyClass="iitgn"
   metaPixel="860966013160133"
@@ -81,6 +81,7 @@ import { iitgnSchema } from "@/data/programs/iitgn-schema.ts";
       <GnFaq />
       <GnTracks />
     </div>
+    <GnMobileCta />
   </div>
   <GnFooter slot="footer" />
   <Fragment slot="end">

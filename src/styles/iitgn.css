@@ -474,3 +474,19 @@ html.lenis body {
   transition: overflow 1ms allow-discrete;
 }
 }
+
+/* Accessibility fixes on top of the live Webflow design. */
+@layer components {
+  /* The grey small labels (STEP 1, Graduate Ready For, ...) were #727a8f, 4.3:1 on white; this is 5.1:1. */
+  .iitgn .text-color-6 { color: #666e82; }
+  /* Footer phone and email links: a taller tap area so they meet the 24px touch-target size. */
+  .iitgn .footer_landing a:is([href^="tel:"], [href^="mailto:"]):not(.w-inline-block) {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  /* The fixed "Apply For Selection" bar on phones sits above everything (see the page file), so leave
+     room under the footer for it to cover. */
+  @media screen and (max-width: 767px) {
+    body.iitgn { padding-bottom: 4.5rem; }
+  }
+}
