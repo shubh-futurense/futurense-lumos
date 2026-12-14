@@ -12,8 +12,8 @@ export interface SeoProps {
   noindex?: boolean;
   /** Use the title exactly as given, without adding the site name. */
   exactTitle?: boolean;
-  /** Google Ads conversion to report when this page loads (thank-you pages). */
-  conversion?: string;
+  /** Google Ads conversion(s) to report when this page loads (thank-you pages). */
+  conversion?: string | string[];
   /**
    * Only show this page after a lead form was submitted. Anyone arriving
    * another way is sent to this path instead (e.g. the book-a-call page).

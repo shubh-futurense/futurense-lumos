@@ -12,8 +12,8 @@
  */
 
 interface Props {
-  /** Google Ads conversion to report on this page, e.g. "AW-16634577510/2YmUCJ-hwrkdEOaE_vs9". */
-  conversion?: string;
+  /** Google Ads conversion(s) to report on this page, e.g. "AW-16634577510/2YmUCJ-hwrkdEOaE_vs9". */
+  conversion?: string | string[];
   /** Meta (Facebook) pixel ID; loads with the other tags and records a page view. */
   metaPixel?: string;
 }
@@ -30,7 +30,7 @@ const config = {
   gtm: ["GTM-599H28JZ"],
   // Microsoft Clarity project for futurense.in.
   clarity: "zf1onih62t",
-  conversion: conversion ?? null,
+  conversion: conversion ? [conversion].flat() : null,
   metaPixel: metaPixel ?? null,
 };
 ---
@@ -68,7 +68,9 @@ const config = {
       var lead = null, sent = null;
       try { lead = sessionStorage.getItem("futurense-lead"); sent = sessionStorage.getItem("futurense-lead-sent"); } catch (e) {}
       if (lead && lead !== sent) {
-        window.gtag("event", "conversion", { send_to: config.conversion });
+        config.conversion.forEach(function (id) {
+          window.gtag("event", "conversion", { send_to: id });
+        });
         try { sessionStorage.setItem("futurense-lead-sent", lead); } catch (e) {}
       }
     }
