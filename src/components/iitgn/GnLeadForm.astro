@@ -183,6 +183,10 @@ const selects = [
 
 <style is:global>
   @layer components {
+    /* When one label in a row wraps to two lines (Programming Knowledge on narrower screens), keep the
+       two boxes in that row level: each field is a column and its box sits at the bottom. */
+    [data-gn-form] .form_field-2col > .form_field-wrapper { display: flex; flex-direction: column; }
+    [data-gn-form] .form_field-2col > .form_field-wrapper > .form_input { margin-top: auto; }
     /* The real checkbox sits under Webflow's custom box. */
     .gn-check {
       opacity: 0;
