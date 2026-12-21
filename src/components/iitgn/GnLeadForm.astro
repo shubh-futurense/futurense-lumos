@@ -21,7 +21,14 @@ const hero = variant === "hero";
 const id = (name: string) => `gn-${variant}-${name}`;
 const course = "IIT Gandhinagar - PG Diploma Program";
 const selects = [
-  { name: "Graduation-Percentage", label: "Graduation Percentage *", cls: "mx_under_graduate-percentage", options: ["55%", "60%", "70%", "80%", "90% +"] },
+  // Replaced Graduation Percentage. The last two answers are not eligible and open the eligibility popup.
+  {
+    name: "Academic-Qualification",
+    label: "Academic Qualification *",
+    cls: "",
+    options: ["Graduation Completed", "Pursuing Final Semester of Graduation", "Pursuing 1st / 2nd / 3rd Year of Graduation", "12th Not Completed"],
+    ineligible: ["Pursuing 1st / 2nd / 3rd Year of Graduation", "12th Not Completed"],
+  },
   { name: "Mx-Degree-Qualfication", label: "Degree Qualification *", cls: "mx_degree-qualification", options: ["BE/BTech", "BSc + MSc", "BSC/BCA + MCA", "BSc / BS + MS"] },
   { name: "Programming-Knowledge", label: "Programming Knowledge (Python / SQL) *", cls: "", options: ["Yes", "No"] },
 ];
@@ -65,7 +72,7 @@ const selects = [
       {hero && (
         <div class="form_field-wrapper">
           <label for={id(selects[0].name)} class="form_label">{selects[0].label}</label>
-          <select id={id(selects[0].name)} name={selects[0].name} required class="form_input is-select-input gn-select">
+          <select id={id(selects[0].name)} name={selects[0].name} required class="form_input is-select-input gn-select" data-ineligible={JSON.stringify(selects[0].ineligible)}>
             <option value="">Select</option>
             {selects[0].options.map((o) => <option value={o}>{o}</option>)}
           </select>
@@ -99,6 +106,42 @@ const selects = [
   </form>
 </div>
 
+{hero && (
+  <dialog class="gn-eligibility" aria-labelledby="gn-eligibility-title" data-gn-eligibility>
+    <div class="gn-eligibility_card">
+      <button type="button" class="gn-eligibility_close" aria-label="Close" data-gn-eligibility-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+      <h2 id="gn-eligibility-title" class="heading-style-h4 font-fraunces">Eligibility Criteria</h2>
+      <p class="gn-eligibility_text">
+        This program is open to working professionals, graduates, and students currently pursuing their final semester of graduation, provided they have a STEM-related academic background.
+      </p>
+      <p class="gn-eligibility_text">Students currently in the 1st, 2nd, or 3rd year of their undergraduate program are not eligible.</p>
+    </div>
+  </dialog>
+)}
+
+<script>
+  // Eligibility popup: opens when an ineligible Academic Qualification is chosen, closes with the cross.
+  const popup = document.querySelector<HTMLDialogElement>("[data-gn-eligibility]");
+  if (popup) {
+    const close = () => {
+      popup.close();
+      document.documentElement.style.overflow = "";
+    };
+    popup.querySelector("[data-gn-eligibility-close]")!.addEventListener("click", close);
+    popup.addEventListener("cancel", (e) => (e.preventDefault(), close()));
+    document.querySelectorAll<HTMLSelectElement>("select[data-ineligible]").forEach((select) => {
+      const ineligible: string[] = JSON.parse(select.dataset.ineligible!);
+      select.addEventListener("change", () => {
+        if (!ineligible.includes(select.value) || popup.open) return;
+        document.documentElement.style.overflow = "hidden";
+        popup.showModal();
+      });
+    });
+  }
+</script>
+
 <script>
   const LEAD_API = "https://lsqleadcaptureapi.futurense.com/api/leadsquared/lead";
 
@@ -115,7 +158,8 @@ const selects = [
       { Attribute: "Phone", Value: v("Phone-Number") },
       { Attribute: "ProspectID", Value: crypto.randomUUID() },
       { Attribute: "mx_Degree_Qualfication", Value: v("Mx-Degree-Qualfication") },
-      { Attribute: "mx_Graduation_Percentage", Value: v("Graduation-Percentage") },
+      // TODO: confirm the LeadSquared field for Academic Qualification (it replaced Graduation Percentage).
+      { Attribute: "mx_Graduation_Percentage", Value: v("Academic-Qualification") },
       { Attribute: "mx_Programming_Knowledge", Value: v("Programming-Knowledge") },
       { Attribute: "Source", Value: u("utm_source") },
       { Attribute: "mx_Course", Value: course },
@@ -183,6 +227,36 @@ const selects = [
 
 <style is:global>
   @layer components {
+    /* Eligibility popup: a card in the middle of the screen over a dark backdrop. */
+    .gn-eligibility {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      height: fit-content;
+      width: min(30rem, calc(100vw - 2.5rem));
+      max-width: none;
+      padding: 0;
+      border: 0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 24px 64px rgb(15 23 42 / 0.25);
+      color: #0b0d1a;
+    }
+    .gn-eligibility[open] { animation: gn-eligibility-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .gn-eligibility::backdrop { background: rgb(9 12 30 / 0.6); }
+    @keyframes gn-eligibility-in { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+    .gn-eligibility_card { position: relative; padding: 2.25rem 2rem 2rem; display: flex; flex-direction: column; gap: 0.875rem; }
+    .gn-eligibility_card h2 { margin: 0; padding-right: 2rem; }
+    .gn-eligibility_text { margin: 0; color: #3d4356; line-height: 1.55; }
+    .gn-eligibility_close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 2.25rem; height: 2.25rem; border-radius: 100vw;
+      display: grid; place-items: center;
+      border: 0; padding: 0;
+      background: #f1f2f6; color: #0b0d1a; cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .gn-eligibility_close:hover { background: #e2e4ec; }
     /* When one label in a row wraps to two lines (Programming Knowledge on narrower screens), keep the
        two boxes in that row level: each field is a column and its box sits at the bottom. */
     [data-gn-form] .form_field-2col > .form_field-wrapper { display: flex; flex-direction: column; }
