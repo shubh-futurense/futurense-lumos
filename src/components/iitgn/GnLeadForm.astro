@@ -112,7 +112,12 @@ const selects = [
       <button type="button" class="gn-eligibility_close" aria-label="Close" data-gn-eligibility-close>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
       </button>
-      <h2 id="gn-eligibility-title" class="heading-style-h4 font-fraunces">Eligibility Criteria</h2>
+      <div class="gn-eligibility_head">
+        <span class="gn-eligibility_icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" fill="currentColor" /><path d="M12 9v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" /><circle cx="12" cy="17" r="1.15" fill="#fff" /></svg>
+        </span>
+        <h2 id="gn-eligibility-title" class="heading-style-h4 font-fraunces">Eligibility Criteria</h2>
+      </div>
       <p class="gn-eligibility_text">
         This program is open to <strong>working professionals, graduates, and students currently pursuing their final semester of graduation</strong>, provided they have a STEM-related academic background.
       </p>
@@ -257,7 +262,14 @@ const selects = [
     .gn-eligibility::backdrop { background: rgb(9 12 30 / 0.6); }
     @keyframes gn-eligibility-in { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
     .gn-eligibility_card { position: relative; padding: 2.25rem 2rem 2rem; display: flex; flex-direction: column; gap: 0.875rem; }
-    .gn-eligibility_card h2 { margin: 0; padding-right: 2rem; }
+    .gn-eligibility_card h2 { margin: 0; }
+    .gn-eligibility_head { display: flex; align-items: center; gap: 0.75rem; padding-right: 2.5rem; }
+    /* Amber warning sign in a soft amber circle. */
+    .gn-eligibility_icon {
+      flex: none; width: 2.5rem; height: 2.5rem; border-radius: 100vw;
+      display: grid; place-items: center;
+      background: #fef3c7; color: #f59e0b;
+    }
     .gn-eligibility_text { margin: 0; color: #3d4356; line-height: 1.55; }
     .gn-eligibility_text strong { font-family: "SF Pro Display", Arial, sans-serif; font-weight: 700; color: #0b0d1a; }
     .gn-eligibility_close {
