@@ -131,14 +131,19 @@ const selects = [
     };
     popup.querySelector("[data-gn-eligibility-close]")!.addEventListener("click", close);
     popup.addEventListener("cancel", (e) => (e.preventDefault(), close()));
+    const open = () => {
+      if (popup.open) return;
+      document.documentElement.style.overflow = "hidden";
+      popup.showModal();
+    };
     document.querySelectorAll<HTMLSelectElement>("select[data-ineligible]").forEach((select) => {
       const ineligible: string[] = JSON.parse(select.dataset.ineligible!);
       select.addEventListener("change", () => {
-        if (!ineligible.includes(select.value) || popup.open) return;
-        document.documentElement.style.overflow = "hidden";
-        popup.showModal();
+        if (ineligible.includes(select.value)) open();
       });
     });
+    // The form script asks for the popup again on every submit while an ineligible answer is chosen.
+    document.addEventListener("gn-ineligible", open);
   }
 </script>
 
@@ -196,6 +201,12 @@ const selects = [
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      // Ineligible Academic Qualification: no submission, show the eligibility popup again.
+      const qualification = form.querySelector<HTMLSelectElement>("select[data-ineligible]");
+      if (qualification && (JSON.parse(qualification.dataset.ineligible!) as string[]).includes(qualification.value)) {
+        document.dispatchEvent(new Event("gn-ineligible"));
+        return;
+      }
       if (!form.checkValidity()) {
         error.hidden = false;
         form.querySelector<HTMLElement>(":invalid")?.focus();
