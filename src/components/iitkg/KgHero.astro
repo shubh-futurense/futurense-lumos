@@ -70,12 +70,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
     .w-icon-dropdown-toggle:before {
       content: ""
     }
-    .w-select {
-      background-color: #f3f3f3
-    }
-    .w-select[multiple] {
-      height: auto
-    }
     .w-dropdown {
       text-align: left;
       z-index: 900;
@@ -83,27 +77,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
       margin-right: auto;
       display: inline-block;
       position: relative
-    }
-    .w-dropdown-toggle, .w-dropdown-link {
-      vertical-align: top;
-      color: #222;
-      text-align: left;
-      white-space: nowrap;
-      margin-left: auto;
-      margin-right: auto;
-      padding: 20px;
-      text-decoration: none;
-      position: relative
-    }
-    .w-dropdown-toggle {
-      -webkit-user-select: none;
-      user-select: none;
-      cursor: pointer;
-      padding-right: 40px;
-      display: inline-block
-    }
-    .w-dropdown-toggle:focus {
-      outline: 0
     }
     .w-icon-dropdown-toggle {
       width: 1em;
@@ -123,82 +96,10 @@ import SiteImg from "@/components/media/SiteImg.astro";
     .w-dropdown-list.w--open {
       display: block
     }
-    .w-dropdown-link {
-      color: #222;
-      padding: 10px 20px;
-      display: block
-    }
-    .w-dropdown-link.w--current {
-      color: #0082f3
-    }
-    .w-dropdown-link:focus {
-      outline: 0
-    }
     .text-size-tiny {
       font-size: var(--_size---0-75rem);
       line-height: var(--_typography---line-height--1-5);
       text-wrap: pretty
-    }
-    .text-size-tiny.text-weight-medium.text-color-4 {
-      color: var(--color-scheme-1--text-faded);
-      --color-scheme-1--background: var(--_primitives---colors--white);
-      --color-scheme-1--text: var(--_primitives---colors--black);
-      --color-scheme-1--text-faded: var(--_primitives---colors--neutral-darkest-3);
-      --text-link--border: var(--_primitives---opacity--transparent);
-      --text-link--background: var(--_primitives---opacity--transparent);
-      --text-link--text: var(--color-scheme-1--text);
-      --button-secondary-transparent--background: var(--_primitives---opacity--transparent);
-      --button-secondary--border-hover: var(--_primitives---colors--primary-600);
-      --button-primary--border-hover: var(--button-primary--background-hover);
-      --color-scheme-1--foreground: var(--_primitives---colors--background-light);
-      --color-scheme-1--accent: var(--_primitives---colors--black);
-      --color-scheme-1--border: var(--_primitives---opacity--neutral-darkest-15);
-      --button-primary--text: var(--_primitives---colors--white);
-      --button-secondary-transparent--text: var(--color-scheme-1--text);
-      --button-primary--background: var(--_primitives---colors--primary-600);
-      --button-primary--border: var(--button-primary--background);
-      --button-primary--background-hover: var(--_primitives---colors--black);
-      --button-primary--text-hover: var(--color-scheme-1--background);
-      --button-secondary--background: var(--_primitives---colors--black);
-      --button-secondary--border: var(--button-secondary--background);
-      --button-secondary--text: var(--color-scheme-1--background);
-      --button-secondary--background-hover: var(--_primitives---colors--primary-600);
-      --button-secondary--text-hover: var(--_primitives---colors--white);
-      --button-secondary-transparent--border: var(--button-secondary-transparent--text);
-      --button-secondary-transparent--background-hover: var(--color-scheme-1--text);
-      --button-secondary-transparent--border-hover: var(--button-secondary-transparent--background-hover);
-      --button-secondary-transparent--text-hover: var(--color-scheme-1--background);
-      --text-link--text-hover: var(--text-link--text);
-      --text-link--border-hover: var(--color-scheme-1--text);
-      --accessible-components--dark-grey: #9b9b9b;
-      --accessible-components--dodger-blue: #1378d1
-    }
-    .button:where(.w-variant-36b2ce33-1ff9-ad73-c121-a19c43276fe5) {
-      color: var(--_primitives---colors--black);
-      background-color: #ebeff5;
-      border-color: #ebeff5
-    }
-    .button.blue-full {
-      border-color: var(--_primitives---colors--blue);
-      background-color: var(--_primitives---colors--blue);
-      width: 100%
-    }
-    .button.blue-full:hover {
-      border-color: var(--_primitives---colors--black);
-      background-color: var(--_primitives---colors--black)
-    }
-    .text-size-regular:where(.w-variant-087084c6-0dcc-b0a0-dfe7-f52eaf71eeeb) {
-      font-size: var(--_size---0-8125rem)
-    }
-    .text-size-regular.text-weight-medium {
-      font-family: SF Pro Display Medium, Arial, sans-serif;
-      font-weight: 500
-    }
-    .form_input.is-select-input {
-      background-image: none;
-      background-position: 0 0;
-      background-repeat: repeat;
-      background-size: auto
     }
     .spacer-global:where(.w-variant-3bdd1388-d517-930d-ef2c-f9b357ae69b9) {
       padding-top: var(--_size---0-5rem)
@@ -212,9 +113,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
     .flex-horizontal.centre-stretch {
       justify-content: center;
       align-items: stretch
-    }
-    .grid._4-col:where(.w-variant-e5cab5f6-4f9f-1d3f-9c6e-62aee0c9df31) {
-      grid-template-columns: 1fr 1fr 1fr
     }
     .dropdown {
       z-index: 998;
@@ -386,11 +284,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
       inset: 0%
     }
     @media screen and (max-width: 991px) {
-      .grid._4-col:where(.w-variant-e5cab5f6-4f9f-1d3f-9c6e-62aee0c9df31) {
-        grid-template-columns: 1fr 1fr 1fr
-      }
-    }
-    @media screen and (max-width: 991px) {
       .grid-header-landing {
         grid-column-gap: var(--_size---2-5rem);
         grid-row-gap: var(--_size---2-5rem);
@@ -411,11 +304,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
     @media screen and (max-width: 767px) {
       .spacer-global:where(.w-variant-5d3d38a3-8f6e-b668-51a9-0c87a3293a53) {
         padding-top: var(--_size---4rem)
-      }
-    }
-    @media screen and (max-width: 767px) {
-      .grid._4-col:where(.w-variant-e5cab5f6-4f9f-1d3f-9c6e-62aee0c9df31) {
-        grid-template-columns: 1fr 1fr
       }
     }
     @media screen and (max-width: 767px) {
