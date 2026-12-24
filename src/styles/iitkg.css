@@ -606,6 +606,9 @@ html:has(body.iitkg) { interpolate-size: allow-keywords; }
 
 /* From Swiper's stylesheet, which the live page loads after Webflow's: controls hide when every slide fits. */
 .iitkg .swiper-pagination-lock, .iitkg .swiper-button-lock { display: none; }
+/* The Tools tab arrows stick out a few pixels past the screen on phones (on the live page too), which
+   lets the whole page slide sideways; clip that overhang. */
+.iitkg .section_tools { overflow-x: clip; }
 /* Footer phone and email links: a taller tap area so they meet the 24px touch-target size. */
 .iitkg .footer_landing a:is([href^="tel:"], [href^="mailto:"]):not(.w-inline-block) { display: inline-block; padding-block: 0.25rem; }
 
