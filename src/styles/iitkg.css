@@ -601,9 +601,11 @@ html:has(body.iitkg) { interpolate-size: allow-keywords; }
 
 /* From Swiper's stylesheet, which the live page loads after Webflow's: controls hide when every slide fits. */
 .iitkg .swiper-pagination-lock, .iitkg .swiper-button-lock { display: none; }
+/* Footer phone and email links: a taller tap area so they meet the 24px touch-target size. */
+.iitkg .footer_landing a:is([href^="tel:"], [href^="mailto:"]):not(.w-inline-block) { display: inline-block; padding-block: 0.25rem; }
 
-/* From the live page's custom code: links and form controls take their parent's colour and size. */
-:where(.iitkg) a, .iitkg .w-input, .iitkg .w-select, .iitkg .w-tab-link, .iitkg .w-nav-link, .iitkg .w-nav-brand, .iitkg .w-dropdown-toggle, .iitkg .w-dropdown-link { color: inherit; text-decoration: inherit; font-size: inherit; }
+/* From the live page's custom code: links take their parent's colour and size (the Webflow classes it lists are in the shared rules above). */
+:where(.iitkg) a { color: inherit; text-decoration: inherit; font-size: inherit; }
 }
 
 /* Lumos utilities with the same names as this page's Webflow classes: use the Webflow rules here. */
