@@ -25,6 +25,7 @@ const thanks = {
   conversion="AW-16634577510/_xx9COe6jNwcEOaE_vs9"
   metaPixel="26466639409620011"
   logo="A/699bc6705573e2b6ed4c0488_IIT_Kharagpur_Logo.png"
+  logoAlt="Indian Institute of Technology Kharagpur"
   footerLogo="A/699bc6705573e2b6ed4c0488_IIT_Kharagpur_Logo.png"
   phone={thanks.phone}
   navTheme="dark"
@@ -33,3 +34,11 @@ const thanks = {
 >
   <ProgramThankYou thanks={thanks} />
 </ProgramLayout>
+
+<style is:global>
+  /* IIT Kharagpur's logo is a single dark navy; on the black bar and footer it shows in white. */
+  .program-nav_logo img,
+  .program-footer_logo {
+    filter: brightness(0) invert(1);
+  }
+</style>
