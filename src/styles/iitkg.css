@@ -605,3 +605,15 @@ html:has(body.iitkg) { interpolate-size: allow-keywords; }
 /* From the live page's custom code: links and form controls take their parent's colour and size. */
 :where(.iitkg) a, .iitkg .w-input, .iitkg .w-select, .iitkg .w-tab-link, .iitkg .w-nav-link, .iitkg .w-nav-brand, .iitkg .w-dropdown-toggle, .iitkg .w-dropdown-link { color: inherit; text-decoration: inherit; font-size: inherit; }
 }
+
+/* Lumos utilities with the same names as this page's Webflow classes: use the Webflow rules here. */
+@layer utilities {
+.iitkg .height-full { height: revert-layer; }
+.iitkg .max-width-small { max-width: revert-layer; }
+.iitkg .max-width-full { max-width: revert-layer; }
+.iitkg .text-wrap-pretty { text-wrap: revert-layer; }
+.iitkg .display-none { display: revert-layer; }
+.iitkg .overflow-visible { overflow: revert-layer; }
+.iitkg .overflow-hidden { overflow: revert-layer; }
+.iitkg .position-relative { position: revert-layer; }
+}
