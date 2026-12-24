@@ -10,6 +10,11 @@
 @font-face { font-family: "SF Pro Display Medium"; src: url("../assets/fonts/sf-pro-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Sf Pro Display Semibold"; src: url("../assets/fonts/sf-pro-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "SF Pro Display Bold"; src: url("../assets/fonts/sf-pro-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Arial adjusted to SF Pro's width and line metrics (see FALLBACK in the build script). */
+@font-face { font-family: "SF Pro Fallback Regular"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 92.99%; ascent-override: 102.39%; descent-override: 25.94%; line-gap-override: 0%; font-weight: 100 900; }
+@font-face { font-family: "SF Pro Fallback Medium"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 95.72%; ascent-override: 99.47%; descent-override: 25.20%; line-gap-override: 0%; font-weight: 100 900; }
+@font-face { font-family: "SF Pro Fallback Semibold"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 94.25%; ascent-override: 101.03%; descent-override: 25.59%; line-gap-override: 0%; font-weight: 100 900; }
+@font-face { font-family: "SF Pro Fallback Bold"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 94.25%; ascent-override: 101.03%; descent-override: 25.59%; line-gap-override: 0%; font-weight: 100 900; }
 
 @layer components {
 /* The page colour sits on <html>, as with Webflow (where the body's colour moves to the canvas),
@@ -78,9 +83,9 @@ body.iitkg { background-color: transparent; letter-spacing: normal; text-transfo
 --_size---5-5rem: 5.5rem;
 --_size---6rem: 6rem;
 --_size---7-5rem: 7.5rem;
---_typography---font-styles--body: "SF Pro Display Regular", Arial, sans-serif;
---_typography---font-styles--heading-light: "SF Pro Display Medium", Arial, sans-serif;
---_typography---font-styles--heading: "SF Pro Display Bold", Arial, sans-serif;
+--_typography---font-styles--body: "SF Pro Display Regular", "SF Pro Fallback Regular", Arial, sans-serif;
+--_typography---font-styles--heading-light: "SF Pro Display Medium", "SF Pro Fallback Medium", Arial, sans-serif;
+--_typography---font-styles--heading: "SF Pro Display Bold", "SF Pro Fallback Bold", Arial, sans-serif;
 --_typography---letter-spacing--0-01em: -.01em;
 --_typography---letter-spacing--0-02em: -.02em;
 --_typography---line-height--1-1: 1.1;
@@ -218,7 +223,7 @@ textarea.w-input, textarea.w-select { height: auto }
 .z-index-2 { z-index: 2; position: relative }
 .overflow-hidden { overflow: hidden }
 .hide { display: none }
-.text-style-link { color: var(--_primitives---colors--brand-primary); font-family: SF Pro Display Medium, Arial, sans-serif; font-weight: 500; text-decoration: underline }
+.text-style-link { color: var(--_primitives---colors--brand-primary); font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-weight: 500; text-decoration: underline }
 .max-width-medium { width: 100%; max-width: 38rem }
 .container-large { width: 100%; max-width: 80rem; margin-left: auto; margin-right: auto }
 .align-center { margin-left: auto; margin-right: auto }
@@ -237,18 +242,18 @@ textarea.w-input, textarea.w-select { height: auto }
 .margin-bottom.margin-medium { margin-bottom: 2rem; margin-left: 0; margin-right: 0 }
 .margin-bottom.margin-xxsmall { margin-bottom: 1rem; margin-left: 0; margin-right: 0 }
 .margin-bottom.margin-small { margin-bottom: 1.5rem; margin-left: 0; margin-right: 0 }
-.text-weight-medium { font-family: SF Pro Display Medium, Arial, sans-serif; font-weight: 500 }
+.text-weight-medium { font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-weight: 500 }
 .text-size-medium { font-size: var(--_size---1-125rem); line-height: var(--_typography---line-height--1-4) }
 .heading-style-h2 { font-size: var(--_size---2-5rem); line-height: var(--_typography---line-height--1-2); font-weight: 700 }
 .heading-style-h2.text-weight-medium { font-weight: 500 }
 .icon-1x1-xsmall { width: 1.5rem; height: 1.5rem }
 .heading-style-h5 { font-family: var(--_typography---font-styles--heading); font-size: var(--_size---1-25rem); line-height: var(--_typography---line-height--1-3); font-weight: 700 }
-.heading-style-h5.text-weight-medium { font-family: SF Pro Display Medium, Arial, sans-serif; font-weight: 500 }
-.heading-style-h1 { font-family: SF Pro Display Bold, Arial, sans-serif; font-size: var(--_size---3rem); line-height: var(--_typography---line-height--1-2); font-weight: 700 }
+.heading-style-h5.text-weight-medium { font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-weight: 500 }
+.heading-style-h1 { font-family: SF Pro Display Bold, "SF Pro Fallback Bold", Arial, sans-serif; font-size: var(--_size---3rem); line-height: var(--_typography---line-height--1-2); font-weight: 700 }
 .form_checkbox-icon { border: 1px solid var(--_primitives---colors--neutral-darkest-3); border-radius: var(--_ui-styles---radius--small); cursor: pointer; width: 1.125rem; min-width: 1.125rem; height: 1.125rem; min-height: 1.125rem; margin-top: 0; margin-left: -1.25rem; margin-right: .5rem; transition: all .2s }
 .form_checkbox-label { color: var(--color-scheme-1--text); --color-scheme-1--background: var(--_primitives---colors--white); --color-scheme-1--text: var(--_primitives---colors--black); --color-scheme-1--text-faded: var(--_primitives---colors--neutral-darkest-3); --text-link--border: var(--_primitives---opacity--transparent); --text-link--background: var(--_primitives---opacity--transparent); --text-link--text: var(--color-scheme-1--text); --button-secondary-transparent--background: var(--_primitives---opacity--transparent); --button-secondary--border-hover: var(--_primitives---colors--primary-600); --button-primary--border-hover: var(--button-primary--background-hover); --color-scheme-1--foreground: var(--_primitives---colors--background-light); --color-scheme-1--accent: var(--_primitives---colors--black); --color-scheme-1--border: var(--_primitives---opacity--neutral-darkest-15); --button-primary--text: var(--_primitives---colors--white); --button-secondary-transparent--text: var(--color-scheme-1--text); --button-primary--background: var(--_primitives---colors--primary-600); --button-primary--border: var(--button-primary--background); --button-primary--background-hover: var(--_primitives---colors--black); --button-primary--text-hover: var(--color-scheme-1--background); --button-secondary--background: var(--_primitives---colors--black); --button-secondary--border: var(--button-secondary--background); --button-secondary--text: var(--color-scheme-1--background); --button-secondary--background-hover: var(--_primitives---colors--primary-600); --button-secondary--text-hover: var(--_primitives---colors--white); --button-secondary-transparent--border: var(--button-secondary-transparent--text); --button-secondary-transparent--background-hover: var(--color-scheme-1--text); --button-secondary-transparent--border-hover: var(--button-secondary-transparent--background-hover); --button-secondary-transparent--text-hover: var(--color-scheme-1--background); --text-link--text-hover: var(--text-link--text); --text-link--border-hover: var(--color-scheme-1--text); --accessible-components--dark-grey: #9b9b9b; --accessible-components--dodger-blue: #1378d1; margin-bottom: 0 }
 .text-size-tiny.text-weight-medium.text-color-4 { color: var(--color-scheme-1--text-faded); --color-scheme-1--background: var(--_primitives---colors--white); --color-scheme-1--text: var(--_primitives---colors--black); --color-scheme-1--text-faded: var(--_primitives---colors--neutral-darkest-3); --text-link--border: var(--_primitives---opacity--transparent); --text-link--background: var(--_primitives---opacity--transparent); --text-link--text: var(--color-scheme-1--text); --button-secondary-transparent--background: var(--_primitives---opacity--transparent); --button-secondary--border-hover: var(--_primitives---colors--primary-600); --button-primary--border-hover: var(--button-primary--background-hover); --color-scheme-1--foreground: var(--_primitives---colors--background-light); --color-scheme-1--accent: var(--_primitives---colors--black); --color-scheme-1--border: var(--_primitives---opacity--neutral-darkest-15); --button-primary--text: var(--_primitives---colors--white); --button-secondary-transparent--text: var(--color-scheme-1--text); --button-primary--background: var(--_primitives---colors--primary-600); --button-primary--border: var(--button-primary--background); --button-primary--background-hover: var(--_primitives---colors--black); --button-primary--text-hover: var(--color-scheme-1--background); --button-secondary--background: var(--_primitives---colors--black); --button-secondary--border: var(--button-secondary--background); --button-secondary--text: var(--color-scheme-1--background); --button-secondary--background-hover: var(--_primitives---colors--primary-600); --button-secondary--text-hover: var(--_primitives---colors--white); --button-secondary-transparent--border: var(--button-secondary-transparent--text); --button-secondary-transparent--background-hover: var(--color-scheme-1--text); --button-secondary-transparent--border-hover: var(--button-secondary-transparent--background-hover); --button-secondary-transparent--text-hover: var(--color-scheme-1--background); --text-link--text-hover: var(--text-link--text); --text-link--border-hover: var(--color-scheme-1--text); --accessible-components--dark-grey: #9b9b9b; --accessible-components--dodger-blue: #1378d1}
-.button { padding: var(--_size---0-75rem) var(--_size---2-5rem); border: 1px solid var(--_button-style---border); border-radius: var(--_ui-styles---radius--round); background-color: var(--_button-style---background); color: var(--_button-style---text); text-align: center; --_button-style---border: var(--button-primary--border); --_button-style---background: var(--button-primary--background); --_button-style---text: var(--button-primary--text); --_button-style---border-hover: var(--button-primary--border-hover); --_button-style---text-hover: var(--button-primary--text-hover); --_button-style---background-hover: var(--button-primary--background-hover); flex: none; font-family: SF Pro Display Medium, Arial, sans-serif; font-weight: 500; text-decoration: none; transition: color .2s, border-color .2s, background-color .2s }
+.button { padding: var(--_size---0-75rem) var(--_size---2-5rem); border: 1px solid var(--_button-style---border); border-radius: var(--_ui-styles---radius--round); background-color: var(--_button-style---background); color: var(--_button-style---text); text-align: center; --_button-style---border: var(--button-primary--border); --_button-style---background: var(--button-primary--background); --_button-style---text: var(--button-primary--text); --_button-style---border-hover: var(--button-primary--border-hover); --_button-style---text-hover: var(--button-primary--text-hover); --_button-style---background-hover: var(--button-primary--background-hover); flex: none; font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-weight: 500; text-decoration: none; transition: color .2s, border-color .2s, background-color .2s }
 .button:where(.w-variant-5fe9a7f7-6ff4-47e4-ad0e-2496d3243bee) { border-color: var(--_button-style---text-hover); background-color: var(--_button-style---text); color: var(--_primitives---colors--black) }
 .button:where(.w-variant-9d7e2f3a-0476-0958-ee9b-4f493dfdc19b) { background-color: #0975a8; border-color: #0975a8 }
 .button:where(.w-variant-36b2ce33-1ff9-ad73-c121-a19c43276fe5) { color: var(--_primitives---colors--black); background-color: #ebeff5; border-color: #ebeff5 }
@@ -261,12 +266,12 @@ textarea.w-input, textarea.w-select { height: auto }
 .button.full-black:hover { background-color: var(--_primitives---colors--brand-primary) }
 .button.blue-full { border-color: var(--_primitives---colors--blue); background-color: var(--_primitives---colors--blue); width: 100% }
 .button.blue-full:hover { border-color: var(--_primitives---colors--black); background-color: var(--_primitives---colors--black) }
-.heading-style-h4 { font-family: SF Pro Display Medium, Arial, sans-serif; font-size: var(--_size---1-5rem); line-height: var(--_typography---line-height--1-3); font-weight: 500 }
-.heading-style-h4.text-weight-bold { font-family: SF Pro Display Bold, Arial, sans-serif }
+.heading-style-h4 { font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-size: var(--_size---1-5rem); line-height: var(--_typography---line-height--1-3); font-weight: 500 }
+.heading-style-h4.text-weight-bold { font-family: SF Pro Display Bold, "SF Pro Fallback Bold", Arial, sans-serif }
 .icon-1x1-xxsmall { width: 1rem; min-width: 1rem; height: 1rem; min-height: 1rem }
-.text-size-regular { font-family: SF Pro Display Regular, Arial, sans-serif; font-size: var(--_size---1rem); line-height: var(--_typography---line-height--1-5); font-weight: 400 }
+.text-size-regular { font-family: SF Pro Display Regular, "SF Pro Fallback Regular", Arial, sans-serif; font-size: var(--_size---1rem); line-height: var(--_typography---line-height--1-5); font-weight: 400 }
 .text-size-regular:where(.w-variant-087084c6-0dcc-b0a0-dfe7-f52eaf71eeeb) { font-size: var(--_size---0-8125rem) }
-.text-size-regular.text-weight-medium { font-family: SF Pro Display Medium, Arial, sans-serif; font-weight: 500 }
+.text-size-regular.text-weight-medium { font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-weight: 500 }
 .text-weight-bold { font-weight: 700 }
 .heading-style-h3 { font-size: var(--_size---2rem); line-height: var(--_typography---line-height--1-3); font-weight: 700 }
 .heading-style-h3.text-weight-medium { font-weight: 500 }
@@ -277,7 +282,7 @@ textarea.w-input, textarea.w-select { height: auto }
 .button-group { grid-column-gap: var(--_size---1rem); grid-row-gap: var(--_size---1rem); flex-wrap: wrap; align-items: center; display: flex }
 .button-group.is-center { justify-content: center; align-items: center }
 .button-group.space-between { justify-content: space-between }
-.text-weight-semibold { font-family: Sf Pro Display Semibold, Arial, sans-serif; font-weight: 600 }
+.text-weight-semibold { font-family: Sf Pro Display Semibold, "SF Pro Fallback Semibold", Arial, sans-serif; font-weight: 600 }
 .icon-embed-xsmall { flex-direction: column; justify-content: center; align-items: center; width: 1.5rem; height: 1.5rem; display: flex }
 .icon-embed-xsmall.background-color-white { background-color: var(--_primitives---colors--white) }
 .background-color-black { background-color: var(--_primitives---colors--black) }
@@ -375,8 +380,8 @@ textarea.w-input, textarea.w-select { height: auto }
 .accordion_1_toggle_icon { width: 1.5rem }
 .accordion_1_content { padding-top: var(--accordion_1--padding); padding-right: var(--accordion_1--padding); padding-bottom: var(--accordion_1--padding); padding-left: var(--accordion_1--padding) }
 .headings { font-size: var(--_size---1-5rem); --color-scheme-1--background: var(--_primitives---colors--white); --color-scheme-1--text: var(--_primitives---colors--black); --color-scheme-1--text-faded: var(--_primitives---colors--neutral-darkest-3); --text-link--border: var(--_primitives---opacity--transparent); --text-link--background: var(--_primitives---opacity--transparent); --text-link--text: var(--color-scheme-1--text); --button-secondary-transparent--background: var(--_primitives---opacity--transparent); --button-secondary--border-hover: var(--_primitives---colors--primary-600); --button-primary--border-hover: var(--button-primary--background-hover); --color-scheme-1--foreground: var(--_primitives---colors--background-light); --color-scheme-1--accent: var(--_primitives---colors--black); --color-scheme-1--border: var(--_primitives---opacity--neutral-darkest-15); --button-primary--text: var(--_primitives---colors--white); --button-secondary-transparent--text: var(--color-scheme-1--text); --button-primary--background: var(--_primitives---colors--primary-600); --button-primary--border: var(--button-primary--background); --button-primary--background-hover: var(--_primitives---colors--black); --button-primary--text-hover: var(--color-scheme-1--background); --button-secondary--background: var(--_primitives---colors--black); --button-secondary--border: var(--button-secondary--background); --button-secondary--text: var(--color-scheme-1--background); --button-secondary--background-hover: var(--_primitives---colors--primary-600); --button-secondary--text-hover: var(--_primitives---colors--white); --button-secondary-transparent--border: var(--button-secondary-transparent--text); --button-secondary-transparent--background-hover: var(--color-scheme-1--text); --button-secondary-transparent--border-hover: var(--button-secondary-transparent--background-hover); --button-secondary-transparent--text-hover: var(--color-scheme-1--background); --text-link--text-hover: var(--text-link--text); --text-link--border-hover: var(--color-scheme-1--text); --accessible-components--dark-grey: #9b9b9b; --accessible-components--dodger-blue: #1378d1}
-.headings:where(.w-variant-58193f78-7175-7bdd-7c9e-e4784bf02e2d) { font-family: SF Pro Display Medium, Arial, sans-serif; font-size: var(--_size---1-375rem); font-weight: 500 }
-.headings:where(.w-variant-c98a1631-0dfd-ee65-aa56-68be5c9bbcf4) { font-family: Sf Pro Display Semibold, Arial, sans-serif; font-size: var(--_size---1-25rem); font-weight: 600 }
+.headings:where(.w-variant-58193f78-7175-7bdd-7c9e-e4784bf02e2d) { font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-size: var(--_size---1-375rem); font-weight: 500 }
+.headings:where(.w-variant-c98a1631-0dfd-ee65-aa56-68be5c9bbcf4) { font-family: Sf Pro Display Semibold, "SF Pro Fallback Semibold", Arial, sans-serif; font-size: var(--_size---1-25rem); font-weight: 600 }
 .u-line-clamp-2 { display: -webkit-box; overflow: hidden }
 .text-color-red { color: #cc0102 }
 .flex-vertical { grid-column-gap: var(--_size---1rem); grid-row-gap: var(--_size---1rem); flex-flow: column; display: flex }
@@ -436,13 +441,13 @@ textarea.w-input, textarea.w-select { height: auto }
 .logo:where(.w-variant-9c03036d-ed67-8846-bab6-52394b8f7789) { max-height: 2.5rem }
 .logo:where(.w-variant-c7ff1217-33b4-1633-e149-eb89a9a9b021) { max-height: 2rem }
 .u-line-clamp-6 { display: -webkit-box; overflow: hidden }
-.tab-link-toggle-landing { border-radius: var(--_ui-styles---radius--round); background-color: var(--_primitives---opacity--transparent); color: var(--color-scheme-1--background); border: 1px solid #c4b5fd47; padding-left: 1.5rem; padding-right: 1.5rem; font-family: Sf Pro Display Semibold, Arial, sans-serif; font-weight: 600 }
+.tab-link-toggle-landing { border-radius: var(--_ui-styles---radius--round); background-color: var(--_primitives---opacity--transparent); color: var(--color-scheme-1--background); border: 1px solid #c4b5fd47; padding-left: 1.5rem; padding-right: 1.5rem; font-family: Sf Pro Display Semibold, "SF Pro Fallback Semibold", Arial, sans-serif; font-weight: 600 }
 .tab-link-toggle-landing.w--current { color: #fff; background-color: #000 }
 .tab-menu-landing { border-radius: var(--_ui-styles---radius--round); background-color: var(--_primitives---colors--white); color: var(--_primitives---colors--neutral-dark-5); margin-left: auto; margin-right: auto; padding: .5rem; display: inline-flex; overflow: auto }
 .tab-menu-landing.highlighted { background-color: var(--_primitives---colors--neutral-lightest-9) }
 .text-color-blue { color: var(--_primitives---colors--blue) }
 .app_deadline_wrap { min-width: 19rem; max-width: 24.5rem; margin-top: var(--_size---1rem); grid-column-gap: .375rem; grid-row-gap: .375rem; border-radius: var(--_ui-styles---radius--medium); background-color: var(--_primitives---colors--white); border: 1px dashed #0975a8; flex-flow: column; justify-content: center; align-items: center; padding: .625rem; display: flex }
-.text-prog-highlight { color: var(--_primitives---colors--neutral-darkest-3); font-family: SF Pro Display Medium, Arial, sans-serif; font-size: var(--_size---1rem); line-height: var(--_typography---line-height--1-4); text-wrap: pretty; font-weight: 500 }
+.text-prog-highlight { color: var(--_primitives---colors--neutral-darkest-3); font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-size: var(--_size---1rem); line-height: var(--_typography---line-height--1-4); text-wrap: pretty; font-weight: 500 }
 .text-prog-highlight:where(.w-variant-d2cfa297-cf05-4b55-5385-d54e0ae83f14) { font-size: var(--_size---0-75rem) }
 .content-white-wrap { padding: var(--_size---2-5rem); border-radius: var(--_ui-styles---radius--medium); background-color: var(--_primitives---colors--white) }
 .icon-wrapper-round { border-radius: var(--_ui-styles---radius--round); width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; color: var(--color-scheme-1--background); background-color: #0975a8; justify-content: center; align-items: center; padding: .625rem; display: flex; position: relative; overflow: hidden }
@@ -474,8 +479,8 @@ textarea.w-input, textarea.w-select { height: auto }
 @media screen and (max-width: 767px) { .heading-style-h5 { font-size: 1.125rem } }
 @media screen and (max-width: 767px) { .heading-style-h1 { font-size: var(--_size---2rem) } }
 @media screen and (max-width: 767px) { .button { padding: var(--_size---0-625rem) var(--_size---2rem) } }
-@media screen and (max-width: 767px) { .heading-style-h4 { font-family: SF Pro Display Medium, Arial, sans-serif; font-size: var(--_size---1-25rem); line-height: var(--_typography---line-height--1-4); font-weight: 500 } }
-@media screen and (max-width: 767px) { .heading-style-h4.text-weight-semibold { font-family: Sf Pro Display Semibold, Arial, sans-serif; font-weight: 600 } }
+@media screen and (max-width: 767px) { .heading-style-h4 { font-family: SF Pro Display Medium, "SF Pro Fallback Medium", Arial, sans-serif; font-size: var(--_size---1-25rem); line-height: var(--_typography---line-height--1-4); font-weight: 500 } }
+@media screen and (max-width: 767px) { .heading-style-h4.text-weight-semibold { font-family: Sf Pro Display Semibold, "SF Pro Fallback Semibold", Arial, sans-serif; font-weight: 600 } }
 @media screen and (max-width: 767px) { .heading-style-h3 { font-size: var(--_size---1-5rem) } }
 @media screen and (max-width: 767px) { .form_input::placeholder { font-size: var(--_size---0-875rem) } }
 @media screen and (max-width: 767px) { .button-group { grid-column-gap: var(--_size---0-75rem); grid-row-gap: var(--_size---0-75rem) } }
