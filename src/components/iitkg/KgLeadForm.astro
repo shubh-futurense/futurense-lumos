@@ -21,7 +21,14 @@ const hero = variant === "hero";
 const id = (name: string) => `kg-${variant}-${name}`;
 const course = "IIT Kharagpur - Executive Post Graduate Certification in AI-Enabled VLSI Design";
 const selects = [
-  { name: "Programming-Knowledge", label: "Programming Knowledge *", options: ["Yes", "No"] },
+  // Replaced Programming Knowledge. The last two answers are not eligible and open the eligibility popup
+  // (same field, options and popup as the IIT Gandhinagar page).
+  {
+    name: "Academic-Qualification",
+    label: "Academic Qualification *",
+    options: ["Graduation Completed", "Pursuing Final Semester of Graduation", "Pursuing 1st / 2nd / 3rd Year of Graduation", "12th Not Completed"],
+    ineligible: ["Pursuing 1st / 2nd / 3rd Year of Graduation", "12th Not Completed"],
+  },
   {
     name: "Mx-Degree-Qualfication",
     label: "Degree Qualification *",
@@ -76,7 +83,7 @@ const selects = [
       {hero && (
         <div class="form_field-wrapper">
           <label for={id(selects[0].name)} class="form_label">{selects[0].label}</label>
-          <select id={id(selects[0].name)} name={selects[0].name} required class="form_input is-select-input kg-select">
+          <select id={id(selects[0].name)} name={selects[0].name} required class="form_input is-select-input kg-select" data-ineligible={JSON.stringify(selects[0].ineligible)}>
             <option value="">Select</option>
             {selects[0].options.map((o) => <option value={o}>{o}</option>)}
           </select>
@@ -110,6 +117,52 @@ const selects = [
   </form>
 </div>
 
+{hero && (
+  <dialog class="kg-eligibility" aria-labelledby="kg-eligibility-title" data-kg-eligibility>
+    <div class="kg-eligibility_card">
+      <button type="button" class="kg-eligibility_close" aria-label="Close" data-kg-eligibility-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+      <div class="kg-eligibility_head">
+        <span class="kg-eligibility_icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" fill="currentColor" /><path d="M12 9v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" /><circle cx="12" cy="17" r="1.15" fill="#fff" /></svg>
+        </span>
+        <h2 id="kg-eligibility-title" class="heading-style-h4">Eligibility Criteria</h2>
+      </div>
+      <p class="kg-eligibility_text">
+        This program is open to <strong>working professionals, graduates, and students currently pursuing their final semester of graduation</strong>, provided they have a STEM-related academic background.
+      </p>
+      <p class="kg-eligibility_text">Students currently in the <strong>1st, 2nd, or 3rd year of their undergraduate</strong> program are not eligible.</p>
+    </div>
+  </dialog>
+)}
+
+<script>
+  // Eligibility popup: opens when an ineligible Academic Qualification is chosen, closes with the cross.
+  const popup = document.querySelector<HTMLDialogElement>("[data-kg-eligibility]");
+  if (popup) {
+    const close = () => {
+      popup.close();
+      document.documentElement.style.overflow = "";
+    };
+    popup.querySelector("[data-kg-eligibility-close]")!.addEventListener("click", close);
+    popup.addEventListener("cancel", (e) => (e.preventDefault(), close()));
+    const open = () => {
+      if (popup.open) return;
+      document.documentElement.style.overflow = "hidden";
+      popup.showModal();
+    };
+    document.querySelectorAll<HTMLSelectElement>("select[data-ineligible]").forEach((select) => {
+      const ineligible: string[] = JSON.parse(select.dataset.ineligible!);
+      select.addEventListener("change", () => {
+        if (ineligible.includes(select.value)) open();
+      });
+    });
+    // The form script asks for the popup again on every submit while an ineligible answer is chosen.
+    document.addEventListener("kg-ineligible", open);
+  }
+</script>
+
 <script>
   const LEAD_API = "https://lsqleadcaptureapi.futurense.com/api/leadsquared/lead";
 
@@ -127,7 +180,8 @@ const selects = [
       { Attribute: "ProspectID", Value: crypto.randomUUID() },
       { Attribute: "mx_Degree_Qualfication", Value: v("Mx-Degree-Qualfication") },
       { Attribute: "mx_Experience", Value: v("Mx-Work-Experience") },
-      { Attribute: "mx_Programming_Knowledge", Value: v("Programming-Knowledge") },
+      // Same LeadSquared field the IIT Gandhinagar form uses for Academic Qualification.
+      { Attribute: "mx_Graduation_Percentage", Value: v("Academic-Qualification") },
       { Attribute: "Source", Value: u("utm_source") },
       { Attribute: "mx_Course", Value: course },
       { Attribute: "mx_Course_Applying_To", Value: course },
@@ -145,7 +199,7 @@ const selects = [
       { Attribute: "SearchBy", Value: "Phone" },
     ];
     // The brochure form has no dropdowns: leave blanks out so it cannot wipe earlier answers.
-    const skipIfBlank = ["mx_Degree_Qualfication", "mx_Experience", "mx_Programming_Knowledge"];
+    const skipIfBlank = ["mx_Degree_Qualfication", "mx_Experience", "mx_Graduation_Percentage"];
     return payload.filter((item) => !(skipIfBlank.includes(item.Attribute) && item.Value === ""));
   };
 
@@ -163,6 +217,12 @@ const selects = [
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      // Ineligible Academic Qualification: no submission, show the eligibility popup again.
+      const qualification = form.querySelector<HTMLSelectElement>("select[data-ineligible]");
+      if (qualification && (JSON.parse(qualification.dataset.ineligible!) as string[]).includes(qualification.value)) {
+        document.dispatchEvent(new Event("kg-ineligible"));
+        return;
+      }
       if (!form.checkValidity()) {
         error.hidden = false;
         form.querySelector<HTMLElement>(":invalid")?.focus();
@@ -193,8 +253,48 @@ const selects = [
 </script>
 
 <style is:global>
+  /* The popup heading uses Fraunces, as on the IIT Gandhinagar page (downloaded only when the popup opens). */
+  @font-face { font-family: "Fraunces Regular"; src: url("../../assets/fonts/fraunces-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @layer components {
-    /* When one label in a row wraps to two lines (Programming Knowledge on narrower screens), keep the
+    /* Eligibility popup: a card in the middle of the screen over a dark backdrop. */
+    .kg-eligibility {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      height: fit-content;
+      width: min(30rem, calc(100vw - 2.5rem));
+      max-width: none;
+      padding: 0;
+      border: 0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 24px 64px rgb(15 23 42 / 0.25);
+      color: #0b0d1a;
+    }
+    .kg-eligibility[open] { animation: kg-eligibility-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .kg-eligibility::backdrop { background: rgb(9 12 30 / 0.6); }
+    @keyframes kg-eligibility-in { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+    .kg-eligibility_card { position: relative; padding: 2.25rem 2rem 2rem; display: flex; flex-direction: column; gap: 0.875rem; }
+    .kg-eligibility_card h2 { margin: 0; font-family: "Fraunces Regular", Arial, sans-serif; font-weight: 400; }
+    .kg-eligibility_head { display: flex; align-items: center; gap: 0.75rem; padding-right: 2.5rem; }
+    /* Amber warning sign in a soft amber circle. */
+    .kg-eligibility_icon {
+      flex: none; width: 2.5rem; height: 2.5rem; border-radius: 100vw;
+      display: grid; place-items: center;
+      background: #fef3c7; color: #f59e0b;
+    }
+    .kg-eligibility_text { margin: 0; color: #3d4356; line-height: 1.55; }
+    .kg-eligibility_text strong { font-family: "SF Pro Display", Arial, sans-serif; font-weight: 700; color: #0b0d1a; }
+    .kg-eligibility_close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 2.25rem; height: 2.25rem; border-radius: 100vw;
+      display: grid; place-items: center;
+      border: 0; padding: 0;
+      background: #f1f2f6; color: #0b0d1a; cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .kg-eligibility_close:hover { background: #e2e4ec; }
+    /* When one label in a row wraps to two lines (e.g. Academic Qualification on narrower screens), keep the
        two boxes in that row level: each field is a column and its box sits at the bottom. */
     [data-kg-form] .form_field-2col > .form_field-wrapper { display: flex; flex-direction: column; }
     [data-kg-form] .form_field-2col > .form_field-wrapper > .form_input { margin-top: auto; }
