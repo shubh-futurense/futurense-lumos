@@ -9,6 +9,8 @@ import poweredLogo from "@/assets/icons/program/futurense-uni-logo.svg";
 interface Props {
   /** White institute logo (Webflow image path). */
   logo: string;
+  /** Alt text for the logo. */
+  logoAlt?: string;
   /** Phone number. */
   phone: string;
   /** General contact email. */
@@ -17,7 +19,7 @@ interface Props {
   supportEmail?: string;
 }
 
-const { logo, phone, email = "info@futurense.com", supportEmail = "support@futurense.com" } = Astro.props;
+const { logo, logoAlt = "Logo of the Indian Institute of Technology Jodhpur", phone, email = "info@futurense.com", supportEmail = "support@futurense.com" } = Astro.props;
 ---
 
 <footer class="program-footer_wrap">
@@ -27,7 +29,7 @@ const { logo, phone, email = "info@futurense.com", supportEmail = "support@futur
       <li><Icon src={mailIcon} /><a href={`mailto:${email}`}>{email}</a></li>
     </ul>
     <div class="program-footer_logos">
-      <SiteImg class="program-footer_logo" src={logo} alt="Logo of the Indian Institute of Technology Jodhpur" size={320} transparent />
+      <SiteImg class="program-footer_logo" src={logo} alt={logoAlt} size={320} transparent />
       <span class="program-footer_divider" aria-hidden="true"></span>
       <div class="program-footer_powered">
         <span>Powered By</span>

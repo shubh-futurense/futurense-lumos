@@ -1,0 +1,44 @@
+---
+
+---
+
+<section id="cta" class="section_cta_landing background-color-white"><div class="padding-global padding-section-medium"><div class="container-medium"><div class="cta_component text-align-center"><div class="cta_card"><div class="cta_card-content align-center"><div class="text-color-white"><div class="margin-bottom margin-small"><h2 class="heading-style-h2">Ready to Design the Next Generation of AI-Optimized Silicon?</h2></div><div class="max-width-medium align-center"><p class="text-size-medium">Low-power design, and AI-driven EDA are redefining how chips are built. Engineers trained for yesterday won’t make tomorrow’s silicon.</p></div></div><div class="margin-top margin-medium"><div class="button-group is-center"><a class="button w-variant-5fe9a7f7-6ff4-47e4-ad0e-2496d3243bee w-button" data-phone="" href="#header" data-modal-trigger="" data-button="">Apply Now</a></div></div></div></div><div class="bg-color w-variant-c38f5608-3f81-7fab-0ea0-97160cae1d79"></div></div></div></div></section>
+
+<style is:global>
+  @layer components {
+    .text-color-white {
+      color: var(--_primitives---colors--white)
+    }
+    .cta_component {
+      border-radius: var(--_ui-styles---radius--medium);
+      position: relative;
+      overflow: hidden
+    }
+    .cta_card {
+      border-radius: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4rem;
+      position: relative;
+      overflow: hidden
+    }
+    .cta_card-content {
+      z-index: 2;
+      position: relative
+    }
+    .bg-color:where(.w-variant-c38f5608-3f81-7fab-0ea0-97160cae1d79) {
+      background-color: var(--_primitives---colors--blue)
+    }
+    @media screen and (max-width: 991px) {
+      .cta_card {
+        padding: 3rem
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .cta_card {
+        padding: 2rem
+      }
+    }
+  }
+</style>

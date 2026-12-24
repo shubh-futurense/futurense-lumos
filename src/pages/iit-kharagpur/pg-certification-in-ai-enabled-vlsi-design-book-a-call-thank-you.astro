@@ -1,0 +1,44 @@
+---
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import ProgramThankYou from "@/components/content/ProgramThankYou.astro";
+
+// Shown after the lead form on the IIT Kharagpur Executive PG Certification in AI-Enabled VLSI Design page.
+const thanks = {
+  title: "Don’t want to wait for a call back? Get your application started right away",
+  brochure: "https://futurense-assets.s3.ap-south-1.amazonaws.com/brochures/IIT+KGP+Executive+PG+Certification+in+AI-Enabled+VLSI+Design.pdf",
+  whatsapp: "919818250870",
+  phone: "08065006399",
+  schedule: "https://calendar.app.google/XFvKZdoZ2fzTNkPz9",
+  apply: "https://applications.futurense.com/signup?program_code=IITKH-PGC-VLSI&team_code=iitkl4a",
+  video: { youtube: "ek7ZOF5LGOs", image: "https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/69f71acbfd1b6d967d584809_imgi_103_maxresdefault.avif" },
+  videoAlt: "IIT Kharagpur Executive PG Certification in AI-Enabled VLSI Design",
+};
+---
+
+<ProgramLayout
+  title="PG Certification in AI-Enabled VLSI Design Book a Call Thank You"
+  description="Thank you for your interest in the IIT Kharagpur Executive PG Certification in AI-Enabled VLSI Design. Start your application, download the brochure or talk to an advisor."
+  exactTitle
+  noindex
+  leadOnly="/iit-kharagpur/pg-certification-in-ai-enabled-vlsi-design-book-a-call"
+  // Google Ads conversion from the live thank-you page (futurense.in only)
+  conversion="AW-16634577510/_xx9COe6jNwcEOaE_vs9"
+  metaPixel="26466639409620011"
+  logo="A/699bc6705573e2b6ed4c0488_IIT_Kharagpur_Logo.png"
+  logoAlt="Indian Institute of Technology Kharagpur"
+  footerLogo="A/699bc6705573e2b6ed4c0488_IIT_Kharagpur_Logo.png"
+  phone={thanks.phone}
+  navTheme="dark"
+  brand="#1f46a3"
+  applyHref={thanks.apply}
+>
+  <ProgramThankYou thanks={thanks} />
+</ProgramLayout>
+
+<style is:global>
+  /* IIT Kharagpur's logo is a single dark navy; on the black bar and footer it shows in white. */
+  .program-nav_logo img,
+  .program-footer_logo {
+    filter: brightness(0) invert(1);
+  }
+</style>

@@ -8,6 +8,8 @@ import phoneIcon from "@/assets/icons/program/phone.svg";
 interface Props {
   /** Institute logo (Webflow image path). Use the white logo on the dark bar. */
   logo: string;
+  /** Alt text for the logo. */
+  logoAlt?: string;
   /** Phone number. */
   phone: string;
   /** Bar colour: white (default) or black for dark pages like the thank-you page. */
@@ -16,14 +18,14 @@ interface Props {
   applyHref?: string;
 }
 
-const { logo, phone, theme = "light", applyHref = "#header" } = Astro.props;
+const { logo, logoAlt = "Indian Institute of Technology Jodhpur", phone, theme = "light", applyHref = "#header" } = Astro.props;
 const external = applyHref.startsWith("http");
 ---
 
 <header class:list={["program-nav_wrap", theme === "dark" && "is-dark"]}>
   <div class="program-nav_bar">
     <a class="program-nav_logo" href="#top" aria-label="Back to top">
-      <SiteImg src={logo} alt="Indian Institute of Technology Jodhpur" loading="eager" size={320} transparent />
+      <SiteImg src={logo} alt={logoAlt} loading="eager" size={320} transparent />
     </a>
     <div class="program-nav_actions">
       <a class="program-nav_phone" href={`tel:${phone}`}>

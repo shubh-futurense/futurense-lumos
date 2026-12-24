@@ -8,10 +8,15 @@ export const loadSwiper = () => (library ??= import("@/scripts/swiper.ts"));
 export const itemSlider = async (component: HTMLElement) => {
   const el = component.querySelector<HTMLElement>(".swiper");
   if (!el) return;
-  const { Swiper, Navigation, Pagination, Keyboard, Mousewheel } =
+  const { Swiper, Navigation, Pagination, Keyboard, Mousewheel, Scrollbar } =
     await loadSwiper();
+  // Some sliders also have a draggable progress bar under them.
+  const bar = component.querySelector<HTMLElement>(".item-slider_draggable_wrap");
   return new Swiper(el, {
-    modules: [Navigation, Pagination, Keyboard, Mousewheel],
+    modules: [Navigation, Pagination, Keyboard, Mousewheel, ...(bar ? [Scrollbar] : [])],
+    ...(bar && {
+      scrollbar: { el: bar, draggable: true, dragClass: "item-slider_draggable_handle", snapOnRelease: true },
+    }),
     slidesPerView: "auto",
     speed: 300,
     slideActiveClass: "is-active",

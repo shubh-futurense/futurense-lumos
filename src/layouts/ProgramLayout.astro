@@ -16,6 +16,8 @@ import type { SeoProps } from "@/types.ts";
 type Props = SeoProps & {
   /** Institute logo for the navbar (Webflow image path). */
   logo?: string;
+  /** Alt text for the institute logo. */
+  logoAlt?: string;
   /** White version of the logo for the footer. */
   footerLogo?: string;
   /** Phone number shown in the navbar and footer. */
@@ -39,7 +41,7 @@ type Props = SeoProps & {
   applyHref?: string;
 };
 
-const { logo = "", footerLogo = "", phone = "", brand = "#b44b3a", schema = [], chatbot, navTheme = "light", applyHref, chrome = true, bodyClass, ...seo } = Astro.props;
+const { logo = "", logoAlt, footerLogo = "", phone = "", brand = "#b44b3a", schema = [], chatbot, navTheme = "light", applyHref, chrome = true, bodyClass, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -52,11 +54,11 @@ const { logo = "", footerLogo = "", phone = "", brand = "#b44b3a", schema = [], 
   </head>
   <body id="top" class:list={["program-page", bodyClass]}>
     <SkipLink />
-    {chrome && <ProgramNav logo={navTheme === "dark" ? footerLogo : logo} phone={phone} theme={navTheme} applyHref={applyHref} />}
+    {chrome && <ProgramNav logo={navTheme === "dark" ? footerLogo : logo} logoAlt={logoAlt} phone={phone} theme={navTheme} applyHref={applyHref} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {chrome ? <ProgramFooter logo={footerLogo} phone={phone} /> : <slot name="footer" />}
+    {chrome ? <ProgramFooter logo={footerLogo} logoAlt={logoAlt} phone={phone} /> : <slot name="footer" />}
     {chrome && <BackToTop />}
     <slot name="end" />
     {chatbot && <Chatbot course={chatbot} title="IIT Jodhpur AI Chatbot" />}
