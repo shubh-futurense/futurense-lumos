@@ -17,6 +17,7 @@ const {
   noindex,
   exactTitle = false,
   conversion,
+  loadTagsNow,
   leadOnly,
   metaPixel,
 } = Astro.props;
@@ -79,5 +80,5 @@ const socialImage = new URL(image, Astro.site);
 )}
 
 <!-- Google Ads, Analytics, Tag Manager and Clarity (live domains only) -->
-<Tracking conversion={conversion} metaPixel={metaPixel} />
+<Tracking conversion={conversion} loadNow={loadTagsNow} metaPixel={metaPixel} />
 <meta name="generator" content={Astro.generator} />

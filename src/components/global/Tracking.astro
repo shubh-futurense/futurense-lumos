@@ -16,11 +16,13 @@ interface Props {
   conversion?: string | string[];
   /** Meta (Facebook) pixel ID; loads with the other tags and records a page view. */
   metaPixel?: string;
+  /** Load the tags straight away instead of on first interaction (pages with their own conversion snippet). */
+  loadNow?: boolean;
 }
 
 import { LIVE_HOSTS } from "@/consts.ts";
 
-const { conversion, metaPixel } = Astro.props;
+const { conversion, metaPixel, loadNow = false } = Astro.props;
 
 const config = {
   hosts: LIVE_HOSTS,
@@ -32,6 +34,7 @@ const config = {
   clarity: "zf1onih62t",
   conversion: conversion ? [conversion].flat() : null,
   metaPixel: metaPixel ?? null,
+  loadNow,
 };
 ---
 
@@ -51,7 +54,7 @@ const config = {
       events.forEach(function (e) { removeEventListener(e, start, { passive: true }); });
       load();
     }
-    if (config.conversion) start();
+    if (config.conversion || config.loadNow) start();
     else events.forEach(function (e) { addEventListener(e, start, { passive: true, once: true }); });
 
     function load() {

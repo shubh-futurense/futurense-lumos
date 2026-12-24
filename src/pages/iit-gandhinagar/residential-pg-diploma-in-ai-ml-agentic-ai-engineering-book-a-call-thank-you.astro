@@ -12,6 +12,11 @@ const thanks = {
   video: { youtube: "OrSb9LJQCTs", image: "https://img.youtube.com/vi/OrSb9LJQCTs/sddefault.jpg" },
   videoAlt: "IIT Gandhinagar PG Diploma",
 };
+// Google Ads conversion snippet, exactly as supplied, placed in the head.
+const conversionSnippet = `<!-- Event snippet for Gandhinagar don in book a call conversion page -->
+<script>
+  gtag('event', 'conversion', {'send_to': 'AW-16634577510/VH_ACIz9iMwdEOaE_vs9'});
+</script>`;
 ---
 
 <ProgramLayout
@@ -20,8 +25,8 @@ const thanks = {
   exactTitle
   noindex
   leadOnly="/iit-gandhinagar/residential-pg-diploma-in-forward-deployed-ai-engineering-book-a-call"
-  // "Gandhinagar don in book a call" Google Ads conversion (futurense.in only)
-  conversion="AW-16634577510/VH_ACIz9iMwdEOaE_vs9"
+  // The Google Ads conversion is the snippet in the head below, exactly as supplied; the tags load straight away for it.
+  loadTagsNow
   metaPixel="860966013160133"
   logo="A/6a902408bfb73436bc0e5367_iitgnlogo.svg"
   footerLogo="A/68db5ce6bff059f373101230_IIT_Gandhinagar%20white.svg"
@@ -30,5 +35,6 @@ const thanks = {
   brand="#1f46a3"
   applyHref={thanks.apply}
 >
+  <Fragment slot="head" set:html={conversionSnippet} />
   <ProgramThankYou thanks={thanks} />
 </ProgramLayout>

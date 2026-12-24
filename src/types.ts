@@ -14,6 +14,8 @@ export interface SeoProps {
   exactTitle?: boolean;
   /** Google Ads conversion(s) to report when this page loads (thank-you pages). */
   conversion?: string | string[];
+  /** Load the tags straight away (a page that fires its own conversion snippet in the head slot). */
+  loadTagsNow?: boolean;
   /**
    * Only show this page after a lead form was submitted. Anyone arriving
    * another way is sent to this path instead (e.g. the book-a-call page).
