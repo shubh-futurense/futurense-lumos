@@ -13,6 +13,12 @@ const thanks = {
   video: { youtube: "ek7ZOF5LGOs", image: "https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/69f71acbfd1b6d967d584809_imgi_103_maxresdefault.avif" },
   videoAlt: "IIT Kharagpur Executive PG Certification in AI-Enabled VLSI Design",
 };
+
+// Google Ads conversion snippet, exactly as supplied, placed in the head.
+const conversionSnippet = `<!-- Event snippet for KGP VLSI dot in Book a call conversion page -->
+<script>
+  gtag('event', 'conversion', {'send_to': 'AW-16634577510/7QzpCNbW0dMdEOaE_vs9'});
+</script>`;
 ---
 
 <ProgramLayout
@@ -21,8 +27,8 @@ const thanks = {
   exactTitle
   noindex
   leadOnly="/iit-kharagpur/pg-certification-in-ai-enabled-vlsi-design-book-a-call"
-  // Google Ads conversion from the live thank-you page (futurense.in only)
-  conversion="AW-16634577510/_xx9COe6jNwcEOaE_vs9"
+  // The Google Ads conversion is the snippet in the head below, exactly as supplied; the tags load straight away for it.
+  loadTagsNow
   metaPixel="26466639409620011"
   logo="A/699bc6705573e2b6ed4c0488_IIT_Kharagpur_Logo.png"
   logoAlt="Indian Institute of Technology Kharagpur"
@@ -32,6 +38,7 @@ const thanks = {
   brand="#1f46a3"
   applyHref={thanks.apply}
 >
+  <Fragment slot="head" set:html={conversionSnippet} />
   <ProgramThankYou thanks={thanks} />
 </ProgramLayout>
 
