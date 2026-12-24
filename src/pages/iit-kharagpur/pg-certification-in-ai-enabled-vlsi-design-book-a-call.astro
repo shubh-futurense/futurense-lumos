@@ -1,0 +1,87 @@
+---
+/**
+ * IIT Kharagpur: Executive PG Certification in AI-Enabled VLSI Design (book a call).
+ * Rebuilt from the live Webflow page
+ * (futurense.com/iit-kharagpur/pg-certification-in-ai-enabled-vlsi-design-book-a-call).
+ * Each section is a component in src/components/iitkg/ carrying its own styles and scripts;
+ * styles shared between sections are in src/styles/iitkg.css.
+ */
+import "@/styles/iitkg.css";
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import KgNav from "@/components/iitkg/KgNav.astro";
+import KgBrochureModal from "@/components/iitkg/KgBrochureModal.astro";
+import KgContactModal from "@/components/iitkg/KgContactModal.astro";
+import KgHero from "@/components/iitkg/KgHero.astro";
+import KgHighlights from "@/components/iitkg/KgHighlights.astro";
+import KgAbout from "@/components/iitkg/KgAbout.astro";
+import KgFaculty from "@/components/iitkg/KgFaculty.astro";
+import KgSpeakers from "@/components/iitkg/KgSpeakers.astro";
+import KgAdvantage from "@/components/iitkg/KgAdvantage.astro";
+import KgCurriculum from "@/components/iitkg/KgCurriculum.astro";
+import KgCapstone from "@/components/iitkg/KgCapstone.astro";
+import KgTools from "@/components/iitkg/KgTools.astro";
+import KgAbleTo from "@/components/iitkg/KgAbleTo.astro";
+import KgEligibility from "@/components/iitkg/KgEligibility.astro";
+import KgRoles from "@/components/iitkg/KgRoles.astro";
+import KgCareer from "@/components/iitkg/KgCareer.astro";
+import KgCompanies from "@/components/iitkg/KgCompanies.astro";
+import KgFees from "@/components/iitkg/KgFees.astro";
+import KgSteps from "@/components/iitkg/KgSteps.astro";
+import KgComparison from "@/components/iitkg/KgComparison.astro";
+import KgBridge from "@/components/iitkg/KgBridge.astro";
+import KgFlc from "@/components/iitkg/KgFlc.astro";
+import KgFlcVideo from "@/components/iitkg/KgFlcVideo.astro";
+import KgCta from "@/components/iitkg/KgCta.astro";
+import KgFaq from "@/components/iitkg/KgFaq.astro";
+import KgFooter from "@/components/iitkg/KgFooter.astro";
+import KgModals from "@/components/iitkg/KgModals.astro";
+---
+
+<ProgramLayout
+  title="PG Certification in AI-Enabled VLSI Design Book a Call"
+  description="Architect the Silicon of Tomorrow: From Low-Power RTL to AI-Optimized GDSII."
+  image="https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/69c3d88ba828cc85b6e3db1f_Executive%20PG%20Certification%20in%20%E2%80%A8AI-Enabled%20VLSI%20Design%20OG.jpg"
+  exactTitle
+  noindex
+  chrome={false}
+  bodyClass="iitkg background-color-secondary"
+  metaPixel="26466639409620011"
+>
+  <div class="page-wrapper">
+    <KgNav />
+    <div class="main-wrapper">
+      <KgHero />
+      <KgHighlights />
+      <KgAbout />
+      <KgFaculty />
+      <KgSpeakers />
+      <KgAdvantage />
+      <KgCurriculum />
+      <KgCapstone />
+      <KgTools />
+      <KgAbleTo />
+      <KgEligibility />
+      <KgRoles />
+      <KgCareer />
+      <KgCompanies />
+      <KgFees />
+      <KgSteps />
+      <KgComparison />
+      <KgBridge />
+      <KgFlc />
+      <KgFlcVideo />
+      <KgCta />
+      <KgFaq />
+    </div>
+  </div>
+  <KgFooter slot="footer" />
+  <Fragment slot="end">
+    <KgBrochureModal />
+    <KgContactModal />
+    <KgModals />
+  </Fragment>
+</ProgramLayout>
+
+<script>
+  import "@/scripts/iitj-de/smooth-scroll.ts";
+</script>

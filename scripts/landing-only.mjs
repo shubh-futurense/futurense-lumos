@@ -20,16 +20,18 @@ const KEEP_PAGES = [
   // IIT Gandhinagar residential PG Diploma in Forward Deployed AI Engineering
   "/iit-gandhinagar/residential-pg-diploma-in-forward-deployed-ai-engineering-book-a-call",
   "/iit-gandhinagar/residential-pg-diploma-in-ai-ml-agentic-ai-engineering-book-a-call-thank-you",
+  "/iit-kharagpur/pg-certification-in-ai-enabled-vlsi-design-book-a-call",
+  "/iit-kharagpur/pg-certification-in-ai-enabled-vlsi-design-book-a-call-thank-you",
 ];
 // Shared files every page needs: styles, scripts, images, fonts, icons.
-const KEEP_TOP = new Set(["_astro", "iit-jodhpur", "iit-gandhinagar", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "og-image.jpg"]);
+const KEEP_TOP = new Set(["_astro", "iit-jodhpur", "iit-gandhinagar", "iit-kharagpur", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "og-image.jpg"]);
 
 // 1. Remove every page and file the ad site doesn't use.
 for (const entry of await readdir(DIST)) {
   if (!KEEP_TOP.has(entry)) await rm(join(DIST, entry), { recursive: true, force: true });
 }
 const keepInFolder = new Set(KEEP_PAGES.map((p) => p.split("/").pop()));
-for (const folder of ["iit-jodhpur", "iit-gandhinagar"]) {
+for (const folder of ["iit-jodhpur", "iit-gandhinagar", "iit-kharagpur"]) {
   for (const entry of await readdir(join(DIST, folder))) {
     if (!keepInFolder.has(entry)) await rm(join(DIST, folder, entry), { recursive: true, force: true });
   }

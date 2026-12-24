@@ -1,0 +1,328 @@
+---
+import SiteImg from "@/components/media/SiteImg.astro";
+---
+
+<div data-collapse="medium" data-animation="default" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar-landing w-nav"><div class="navbar_container-landing"><a href="#" aria-label="Home page" class="navbar_logo-link w-nav-brand"><SiteImg src="A/699bc6705573e2b6ed4c0488_IIT_Kharagpur_Logo.png" alt="" class="logo" loading="eager" transparent /></a><div class="scroll-nav-wrapper"><div class="scroll-nav-container"><div class="scroll-nav-list"><a href="#program-highlights" class="scroll-nav-link w-inline-block"><div data-section="program-highlights" class="text-link-nav">Program Highlights</div></a><a href="#college" class="scroll-nav-link w-inline-block"><div data-section="college" class="text-link-nav">About IIT Kharagpur</div></a><a href="#faculty" class="scroll-nav-link w-inline-block"><div data-section="faculty" class="text-link-nav">Program Faculty</div></a><a href="#advantage" class="scroll-nav-link w-inline-block"><div data-section="advantage" class="text-link-nav">IIT Advantage</div></a><a href="#curriculum" class="scroll-nav-link w-inline-block"><div data-section="curriculum" class="text-link-nav">Curriculum</div></a><a href="#projects" class="scroll-nav-link w-inline-block"><div data-section="projects" class="text-link-nav">Projects</div></a><a href="#tools" class="scroll-nav-link w-inline-block"><div data-section="tools" class="text-link-nav">Tools</div></a><a href="#you-able-to" class="scroll-nav-link w-inline-block"><div data-section="tools" class="text-link-nav">You'll be able to</div></a><a href="#elegibility" class="scroll-nav-link w-inline-block"><div data-section="elegibility" class="text-link-nav">Eligibility</div></a><a href="#roles-upgraded" class="scroll-nav-link w-inline-block"><div data-section="roles-upgraded" class="text-link-nav">Roles Upgraded</div></a><a href="#career-assistance" class="scroll-nav-link w-inline-block"><div data-section="career-assistance" class="text-link-nav">Career Assistance</div></a><a href="#companies" class="scroll-nav-link w-inline-block"><div data-section="companies" class="text-link-nav">Companies</div></a><a href="#fees" class="scroll-nav-link w-inline-block"><div data-section="fee-structure" class="text-link-nav">Fee Structure</div></a><a href="#application-process" class="scroll-nav-link w-inline-block"><div data-section="process-steps" class="text-link-nav">Process Steps</div></a><a href="#comparison" class="scroll-nav-link w-inline-block"><div data-section="comparison" class="text-link-nav">Comparison</div></a><a href="#bridge-course" class="scroll-nav-link w-inline-block"><div data-section="bridge-course" class="text-link-nav">Bridge Course</div></a><a href="#flc-list" class="scroll-nav-link w-inline-block"><div data-section="flc-list" class="text-link-nav">FLC</div></a><a href="#cta" class="scroll-nav-link w-inline-block"><div data-section="cta" class="text-link-nav">Apply Now</div></a><a href="#faqs" class="scroll-nav-link w-inline-block"><div data-section="faqs" class="text-link-nav">FAQs</div></a></div><div class="fade-navlinks"></div><div class="fade-navlinks right"></div></div></div><div class="navbar_button-wrapper w-node-_9cb348c9-4cf5-a126-c609-a5a9ac908234-ac90822e"><div class="hide-mobile-landscape"></div><div data-button="" data-modal-trigger="modal-contact" class="icon-wrapper-round cursor-pointer-link"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 21 21" fill="none"><path d="M15.6382 12.6898L12.0836 13.3786C9.68261 12.1735 8.1995 10.7892 7.33637 8.63133L8.00094 5.0665L6.7447 1.72626L3.50715 1.72626C2.53392 1.72626 1.76754 2.53051 1.91289 3.49282C2.27576 5.8952 3.34569 10.251 6.47323 13.3786C9.75763 16.663 14.4881 18.0882 17.0915 18.6547C18.0969 18.8734 18.9887 18.0891 18.9887 17.0602L18.9887 13.9666L15.6382 12.6898Z" stroke="currentColor" stroke-width="1.2947" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="hide-mobile-landscape"><a class="button w-variant-9d7e2f3a-0476-0958-ee9b-4f493dfdc19b w-button" data-phone="" href="#header" data-modal-trigger="" data-button="">Apply Now</a></div></div></div></div>
+
+<script>
+  // Section menu in the top bar, ported from the live page's scroll-nav script: it highlights the
+  // section you are in, keeps that link centred, and on tablets and phones (991px and below)
+  // only shows once the hero has scrolled away.
+  const wrapper = document.querySelector<HTMLElement>(".scroll-nav-wrapper");
+  const list = document.querySelector<HTMLElement>(".scroll-nav-list");
+  const header = document.getElementById("header");
+  const OFFSET = 100;
+  if (wrapper && list) {
+    const sections = [...list.querySelectorAll<HTMLAnchorElement>(".scroll-nav-link")]
+      .map((link) => ({ link, el: document.getElementById(link.getAttribute("href")!.slice(1)) }))
+      .filter((s): s is { link: HTMLAnchorElement; el: HTMLElement } => !!s.el);
+    let active: HTMLElement | null = null;
+    let jumping = false;
+    const top = (el: HTMLElement) => el.getBoundingClientRect().top + scrollY;
+    const update = () => {
+      const y = scrollY;
+      const mobile = innerWidth <= 991;
+      wrapper.classList.toggle("visible", mobile && !!header && y > top(header) + header.offsetHeight);
+      if (jumping || !sections.length) return;
+      let current = sections[0];
+      for (const s of sections) if (y >= top(s.el) - OFFSET) current = s;
+      if (current.el === active) return;
+      active = current.el;
+      sections.forEach((s) => s.link.classList.toggle("active", s === current));
+      const l = list.getBoundingClientRect();
+      const r = current.link.getBoundingClientRect();
+      list.scrollTo({ left: list.scrollLeft + r.left + r.width / 2 - (l.left + l.width / 2), behavior: "smooth" });
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => ((ticking = false), update()));
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll, { passive: true });
+    list.addEventListener("click", (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>(".scroll-nav-link");
+      const s = link && sections.find((x) => x.link === link);
+      if (!s) return;
+      e.preventDefault();
+      jumping = true;
+      scrollTo({ top: top(s.el) - OFFSET, behavior: "smooth" });
+      setTimeout(() => ((jumping = false), update()), 800);
+    });
+    update();
+  }
+  // The phone icon opens the contact card; make it usable from the keyboard too.
+  document.querySelectorAll<HTMLElement>("div[data-modal-trigger]").forEach((el) => {
+    el.setAttribute("role", "button");
+    el.tabIndex = 0;
+    el.setAttribute("aria-label", el.getAttribute("aria-label") || "Contact us");
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") (e.preventDefault(), el.click());
+    });
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .w-nav {
+      z-index: 1000;
+      background: #ddd;
+      position: relative
+    }
+    .w-nav:before, .w-nav:after {
+      content: " ";
+      grid-area: 1 / 1 / 2 / 2;
+      display: table
+    }
+    .w-nav:after {
+      clear: both
+    }
+    .w-nav[data-animation="over-left"] [data-nav-menu-open] {
+      z-index: 1;
+      top: 0;
+      right: auto
+    }
+    .w-nav[data-animation="over-right"] [data-nav-menu-open] {
+      z-index: 1;
+      top: 0;
+      left: auto
+    }
+    .navbar_logo-link {
+      grid-column-gap: .375rem;
+      grid-row-gap: .375rem;
+      color: var(--color-scheme-1--text);
+      padding-left: 0;
+      display: flex
+    }
+    .navbar_logo-link.w--current {
+      transition: color .2s
+    }
+    .navbar_logo-link.w--current:hover {
+      color: var(--_primitives---colors--brand-primary)
+    }
+    .navbar_logo-link._0-75rem {
+      grid-column-gap: .75rem;
+      grid-row-gap: .75rem
+    }
+    .navbar_button-wrapper {
+      grid-column-gap: .75rem;
+      justify-content: flex-start;
+      align-items: center;
+      display: flex
+    }
+    .navbar-landing {
+      background-color: var(--color-scheme-1--background);
+      align-items: center;
+      width: 100%;
+      height: auto;
+      min-height: 4.5rem;
+      padding-left: 5%;
+      padding-right: 5%;
+      display: flex;
+      position: fixed;
+      inset: 0% 0% auto
+    }
+    .scroll-nav-wrapper {
+      width: 100%;
+      color: var(--_primitives---colors--neutral-darkest-3)
+    }
+    .scroll-nav-container {
+      width: 100%
+    }
+    .scroll-nav-list {
+      width: 100%;
+      color: var(--_primitives---colors--neutral-black-2)
+    }
+    .scroll-nav-list.center {
+      justify-content: center;
+      display: flex
+    }
+    .scroll-nav-link {
+      padding: var(--_size---0-5rem) var(--_size---0-75rem);
+      border: 1px solid var(--_primitives---opacity--transparent);
+      border-radius: var(--_ui-styles---radius--round);
+      color: var(--color-scheme-1--text);
+      font-family: SF Pro Display Medium, Arial, sans-serif;
+      font-size: var(--_size---0-875rem);
+      font-weight: 500;
+      transition: all .2s
+    }
+    .scroll-nav-link:hover {
+      background-color: var(--_primitives---opacity--neutral-darkest-5);
+      color: var(--color-scheme-1--text)
+    }
+    .scroll-nav-link.w--current {
+      background-color: var(--color-scheme-1--text);
+      color: var(--_primitives---colors--white)
+    }
+    .navbar_container-landing {
+      grid-column-gap: var(--_size---0-25rem);
+      grid-row-gap: var(--_size---0-25rem);
+      width: 100%;
+      height: 100%;
+      color: var(--_primitives---opacity--neutral-darkest-80);
+      grid-template-rows: auto;
+      grid-template-columns: 9rem 1fr 11rem;
+      grid-auto-columns: 1fr;
+      justify-content: space-between;
+      align-items: center;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex
+    }
+    .fade-navlinks {
+      pointer-events: none;
+      background-image: linear-gradient(90deg, #fff, #fff0);
+      width: 7rem;
+      height: 100%;
+      position: absolute;
+      inset: 0% auto 0% 0%
+    }
+    .fade-navlinks.right {
+      background-image: linear-gradient(270deg, #fff, #fff0);
+      inset: 0% 0% 0% auto
+    }
+    .icon-wrapper-round.cursor-pointer-link {
+      transition: background-color .2s
+    }
+    .icon-wrapper-round.cursor-pointer-link:hover {
+      background-color: var(--_primitives---colors--black)
+    }
+    .cursor-pointer-link {
+      cursor: pointer
+    }
+    @media screen and (max-width: 991px) {
+      .navbar_button-wrapper {
+        margin-left: var(--_size---0rem);
+        grid-column-gap: var(--_size---0-5rem);
+        align-items: center
+      }
+    }
+    @media screen and (max-width: 991px) {
+      .navbar_container-landing {
+        grid-template-columns: .25fr 1fr;
+        display: flex
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .navbar-landing {
+        min-height: 4rem
+      }
+    }
+    .scroll-nav-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 100%;
+      overflow: hidden;
+      padding: 0 20px
+    }
+    .scroll-nav-container {
+      position: relative;
+      width: 100%;
+      height: 100%
+    }
+    .scroll-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      white-space: nowrap;
+      transition: transform 0.3s ease
+    }
+    .scroll-nav-list::-webkit-scrollbar {
+      display: none
+    }
+    .scroll-nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      text-decoration: none;
+      color: black;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      position: relative;
+      backdrop-filter: blur(10px);
+      min-width: max-content
+    }
+    .scroll-nav-link:hover {
+      transform: translateY(-1px)
+    }
+    @media (max-width: 991px) {
+      .scroll-nav-wrapper {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        position: fixed !important;
+        top: 56px !important;
+        z-index: 9999 !important;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: white;
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 12px 20px;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: all 0.3s ease
+      }
+    }
+    @media (max-width: 991px) {
+      .scroll-nav-wrapper.visible {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+    @media (max-width: 991px) {
+      .scroll-nav-list {
+        gap: 0.25rem;
+        padding: 0
+      }
+    }
+    @media (max-width: 991px) {
+      .scroll-nav-link {
+        font-size: 13px;
+        padding: 6px 14px
+      }
+    }
+    @media (max-width: 479px) {
+      .scroll-nav-wrapper {
+        padding: 10px 16px
+      }
+    }
+    @media (max-width: 479px) {
+      .scroll-nav-list {
+        gap: 2px
+      }
+    }
+    @media (max-width: 479px) {
+      .scroll-nav-link {
+        font-size: 12px;
+        padding: 5px 12px
+      }
+    }
+    .scroll-nav-link {
+      animation: slideIn 0.3s ease forwards
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+</style>
