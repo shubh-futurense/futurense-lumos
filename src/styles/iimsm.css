@@ -671,6 +671,9 @@ html:has(body.iimsm) { interpolate-size: allow-keywords; }
 /* The Tools tab arrows stick out a few pixels past the screen on phones (on the live page too), which
    lets the whole page slide sideways; clip that overhang. */
 .iimsm .section_tools { overflow-x: clip; }
+/* Section links in the top bar: hidden while the hero is on screen (a scroll interaction on the live
+   page); the hero script shows them once it has scrolled away. */
+.iimsm .scroll-nav-wrapper { display: none; }
 /* Footer phone and email links: a taller tap area so they meet the 24px touch-target size. */
 .iimsm .footer_landing a:is([href^="tel:"], [href^="mailto:"]):not(.w-inline-block) { display: inline-block; padding-block: 0.25rem; }
 

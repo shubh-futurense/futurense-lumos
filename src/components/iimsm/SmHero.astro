@@ -65,6 +65,16 @@ import SiteImg from "@/components/media/SiteImg.astro";
   }
 </script>
 
+<script>
+  // Webflow scroll interactions from the live page.
+  import { slideIn, enlargeOnScroll, navLinksAfterHero } from "@/scripts/landing/interactions.ts";
+  navLinksAfterHero();
+  slideIn(".transformation-stat", { minWidth: 768 });
+  slideIn(".point-icon");
+  slideIn(".accordion_1_component");
+  enlargeOnScroll(".card-image-wrapper.video");
+</script>
+
 <style is:global>
   @layer components {
     .text-size-tiny {
