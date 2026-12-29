@@ -33,10 +33,18 @@ const conversionSnippet = `<!-- Event snippet for MBA Thank You 02 conversion pa
   logoAlt="Indian Institute of Management Sirmaur"
   footerLogo="A/690b767e069777f690c25c3e_Fairfield%20University.png"
   phone={thanks.phone}
-  navTheme="dark"
   brand="#1f46a3"
   applyHref={thanks.apply}
 >
   <Fragment slot="head" set:html={conversionSnippet} />
   <ProgramThankYou thanks={thanks} />
 </ProgramLayout>
+
+<style is:global>
+  /* IIM Sirmaur's logo is navy and multicoloured, so on the dark footer it sits on a small white plate. */
+  .program-footer_logo {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+  }
+</style>
