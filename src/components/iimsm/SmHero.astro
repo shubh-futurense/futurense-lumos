@@ -67,35 +67,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
 
 <style is:global>
   @layer components {
-    .w-icon-dropdown-toggle:before {
-      content: ""
-    }
-    .w-dropdown {
-      text-align: left;
-      z-index: 900;
-      margin-left: auto;
-      margin-right: auto;
-      display: inline-block;
-      position: relative
-    }
-    .w-icon-dropdown-toggle {
-      width: 1em;
-      height: 1em;
-      margin: auto 20px auto auto;
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0
-    }
-    .w-dropdown-list {
-      background: #ddd;
-      min-width: 100%;
-      display: none;
-      position: absolute
-    }
-    .w-dropdown-list.w--open {
-      display: block
-    }
     .text-size-tiny {
       font-size: var(--_size---0-75rem);
       line-height: var(--_typography---line-height--1-5);
@@ -243,9 +214,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
     .card-details._5th {
       display: none
     }
-    .card-details.display-none:where(.w-variant-e5cab5f6-4f9f-1d3f-9c6e-62aee0c9df31) {
-      display: none
-    }
     .cta_wrap_landing {
       margin-top: var(--_size---0-75rem);
       grid-column-gap: var(--_size---0-625rem);
@@ -372,12 +340,6 @@ import SiteImg from "@/components/media/SiteImg.astro";
     @media screen and (max-width: 767px) {
       .img-overlay-landing {
         background-image: linear-gradient(#fff, #fffffffc 9%, #fffffffa 17%, #fffffff2 27%, #ffffffeb 36%, #ffffffde 45%, #ffffffd1 53%, #ffffffbf 62%, #ffffffad 70%, #fff9 77%, #ffffff80 83%, #fff6 89%, #fff3 96%, #ffffff17)
-      }
-    }
-    @media screen and (max-width: 767px) {
-      #w-node-_362161d5-450f-9090-8e3d-84106bbc2471-6bbc2442:where(.w-variant-e5cab5f6-4f9f-1d3f-9c6e-62aee0c9df31) {
-        order: 9999;
-        grid-area: span 1 / span 2 / span 1 / span 2
       }
     }
     .seat-widget-wrapper {

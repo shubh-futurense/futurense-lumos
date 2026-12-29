@@ -25,9 +25,12 @@ export const initTabWraps = (root: ParentNode = document) =>
     const next = wrap.querySelector<HTMLButtonElement>("[data-tab='next'] button");
     list.setAttribute("role", "tablist");
     panelList.removeAttribute("role");
+    // A panel that is just a decorative image (alt="") stays out of the accessibility tree:
+    // giving it a tabpanel role would conflict with its presentational role.
+    const decorative = (p: HTMLElement) => p.tagName === "IMG" && p.getAttribute("alt") === "";
     panels.forEach((p) => {
       p.style.display = "none";
-      p.setAttribute("role", "tabpanel");
+      if (!decorative(p)) p.setAttribute("role", "tabpanel");
     });
 
     let active = 0;
@@ -76,9 +79,11 @@ export const initTabWraps = (root: ParentNode = document) =>
       const itemId = (b.dataset.tabItemId || "").toLowerCase().replaceAll(" ", "-") || String(i + 1);
       b.setAttribute("role", "tab");
       b.id = `tab-button-${tabId}-${itemId}`;
-      b.setAttribute("aria-controls", `tab-panel-${tabId}-${itemId}`);
       panels[i].id = `tab-panel-${tabId}-${itemId}`;
-      panels[i].setAttribute("aria-labelledby", b.id);
+      if (!decorative(panels[i])) {
+        b.setAttribute("aria-controls", panels[i].id);
+        panels[i].setAttribute("aria-labelledby", b.id);
+      }
       b.addEventListener("click", () => show(i));
       b.addEventListener("keydown", (e) => {
         if (["ArrowRight", "ArrowDown"].includes(e.key)) step(1, true);

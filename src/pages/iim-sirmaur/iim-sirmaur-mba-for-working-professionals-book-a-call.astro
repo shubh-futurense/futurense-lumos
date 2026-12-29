@@ -34,6 +34,8 @@ import SmCta from "@/components/iimsm/SmCta.astro";
 import SmFaq from "@/components/iimsm/SmFaq.astro";
 import SmFooter from "@/components/iimsm/SmFooter.astro";
 import SmModals from "@/components/iimsm/SmModals.astro";
+// Imported last: the live page's custom-code rules come after everything else.
+import SmCustomCode from "@/components/iimsm/SmCustomCode.astro";
 import { iimSirmaurFaqSchema } from "@/data/programs/iim-sirmaur-faq-schema.ts";
 ---
 
@@ -79,6 +81,7 @@ import { iimSirmaurFaqSchema } from "@/data/programs/iim-sirmaur-faq-schema.ts";
     <SmContactModal />
     <SmWhatsApp />
     <SmModals />
+    <SmCustomCode />
   </Fragment>
 </ProgramLayout>
 
