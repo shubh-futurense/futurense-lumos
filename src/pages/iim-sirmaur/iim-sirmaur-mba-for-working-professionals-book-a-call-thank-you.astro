@@ -1,0 +1,50 @@
+---
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import ProgramThankYou from "@/components/content/ProgramThankYou.astro";
+
+// Shown after the lead form on the IIM Sirmaur MBA for Working Professionals page.
+const thanks = {
+  title: "Don’t want to wait for a call back? Get your application started right away",
+  brochure: "https://futurense-assets.s3.ap-south-1.amazonaws.com/brochures/IIM+Sirmaur+-+MBA+with+AI.pdf",
+  whatsapp: "918796996312",
+  phone: "8796996312",
+  phoneNote: "Speak with us",
+  // The live thank-you page has no "Schedule a Call" link.
+  schedule: false as const,
+  apply: "https://applications.futurense.com/signup?program_code=IIMS-MBA-AIWP&team_code=iitxprg",
+};
+
+// Google Ads conversion snippet from the live thank-you page, exactly as it is there, placed in the head.
+const conversionSnippet = `<!-- Event snippet for MBA Thank You 02 conversion page -->
+<script>
+  gtag('event', 'conversion', {'send_to': 'AW-16634577510/Gr4hCNPkv90cEOaE_vs9'});
+</script>`;
+---
+
+<ProgramLayout
+  title="IIM Sirmaur | MBA for Working Professionals Book a Call Thank You"
+  description="Thank you for your interest in the IIM Sirmaur MBA for Working Professionals. Start your application, download the brochure or talk to an advisor."
+  exactTitle
+  noindex
+  leadOnly="/iim-sirmaur/iim-sirmaur-mba-for-working-professionals-book-a-call"
+  loadTagsNow
+  metaPixel="25248642111442470"
+  logo="A/690b767e069777f690c25c3e_Fairfield%20University.png"
+  logoAlt="Indian Institute of Management Sirmaur"
+  footerLogo="A/690b767e069777f690c25c3e_Fairfield%20University.png"
+  phone={thanks.phone}
+  brand="#1f46a3"
+  applyHref={thanks.apply}
+>
+  <Fragment slot="head" set:html={conversionSnippet} />
+  <ProgramThankYou thanks={thanks} />
+</ProgramLayout>
+
+<style is:global>
+  /* IIM Sirmaur's logo is navy and multicoloured, so on the dark footer it sits on a small white plate. */
+  .program-footer_logo {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+  }
+</style>

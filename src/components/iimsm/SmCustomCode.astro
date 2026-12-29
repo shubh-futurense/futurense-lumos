@@ -1,0 +1,16 @@
+---
+/**
+ * Rules from the live page's custom code, which there come after the whole Webflow stylesheet.
+ * Import this after every section so these rules come last here too.
+ */
+---
+
+<style is:global>
+  @layer components {
+    .w-input, .w-select, .w-tab-link, .w-nav-brand, .w-dropdown-toggle, .w-dropdown-link {
+      color: inherit;
+      text-decoration: inherit;
+      font-size: inherit
+    }
+  }
+</style>
