@@ -1,0 +1,87 @@
+---
+/**
+ * IIM Sirmaur: MBA for Working Professionals (book a call).
+ * Rebuilt from the live Webflow page
+ * (futurense.com/iim-sirmaur/iim-sirmaur-mba-for-working-professionals-book-a-call).
+ * Each section is a component in src/components/iimsm/ carrying its own styles and scripts;
+ * styles shared between sections are in src/styles/iimsm.css.
+ */
+import "@/styles/iimsm.css";
+import ProgramLayout from "@/layouts/ProgramLayout.astro";
+import SmNav from "@/components/iimsm/SmNav.astro";
+import SmBrochureModal from "@/components/iimsm/SmBrochureModal.astro";
+import SmContactModal from "@/components/iimsm/SmContactModal.astro";
+import SmWhatsApp from "@/components/iimsm/SmWhatsApp.astro";
+import SmHero from "@/components/iimsm/SmHero.astro";
+import SmHighlights from "@/components/iimsm/SmHighlights.astro";
+import SmAbout from "@/components/iimsm/SmAbout.astro";
+import SmDirector from "@/components/iimsm/SmDirector.astro";
+import SmAdvantage from "@/components/iimsm/SmAdvantage.astro";
+import SmCurriculum from "@/components/iimsm/SmCurriculum.astro";
+import SmAiClinic from "@/components/iimsm/SmAiClinic.astro";
+import SmTools from "@/components/iimsm/SmTools.astro";
+import SmAbleTo from "@/components/iimsm/SmAbleTo.astro";
+import SmPreScreening from "@/components/iimsm/SmPreScreening.astro";
+import SmRoles from "@/components/iimsm/SmRoles.astro";
+import SmCareer from "@/components/iimsm/SmCareer.astro";
+import SmFees from "@/components/iimsm/SmFees.astro";
+import SmSteps from "@/components/iimsm/SmSteps.astro";
+import SmComparison from "@/components/iimsm/SmComparison.astro";
+import SmBridge from "@/components/iimsm/SmBridge.astro";
+import SmFlc from "@/components/iimsm/SmFlc.astro";
+import SmFlcVideo from "@/components/iimsm/SmFlcVideo.astro";
+import SmCta from "@/components/iimsm/SmCta.astro";
+import SmFaq from "@/components/iimsm/SmFaq.astro";
+import SmFooter from "@/components/iimsm/SmFooter.astro";
+import SmModals from "@/components/iimsm/SmModals.astro";
+import { iimSirmaurFaqSchema } from "@/data/programs/iim-sirmaur-faq-schema.ts";
+---
+
+<ProgramLayout
+  title="IIM Sirmaur | MBA for Working Professionals Book a Call"
+  description="Lead AI Transformation, Before AI Replaces You. MBA for Working Professionals | By the Indian Institute of Management, Sirmaur"
+  image="https://cdn.prod.website-files.com/687e11ae076e4c47d227af38/690b77641172329a11ca8d97_IIM%20Sirmaur%20-%20MBA%20with%20AI%20for%20Working%20Professionals.png"
+  exactTitle
+  noindex
+  chrome={false}
+  bodyClass="iimsm"
+  metaPixel="25248642111442470"
+  schema={[iimSirmaurFaqSchema]}
+>
+  <div class="page-wrapper">
+    <SmNav />
+    <div class="main-wrapper background-color-secondary">
+      <SmHero />
+      <SmHighlights />
+      <SmAbout />
+      <SmDirector />
+      <SmAdvantage />
+      <SmCurriculum />
+      <SmAiClinic />
+      <SmTools />
+      <SmAbleTo />
+      <SmPreScreening />
+      <SmRoles />
+      <SmCareer />
+      <SmFees />
+      <SmSteps />
+      <SmComparison />
+      <SmBridge />
+      <SmFlc />
+      <SmFlcVideo />
+      <SmCta />
+      <SmFaq />
+    </div>
+  </div>
+  <SmFooter slot="footer" />
+  <Fragment slot="end">
+    <SmBrochureModal />
+    <SmContactModal />
+    <SmWhatsApp />
+    <SmModals />
+  </Fragment>
+</ProgramLayout>
+
+<script>
+  import "@/scripts/iitj-de/smooth-scroll.ts";
+</script>

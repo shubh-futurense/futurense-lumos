@@ -12,8 +12,10 @@ interface Props {
     whatsapp: string;
     phone: string;
     apply: string;
-    /** "Schedule a Call" link (a booking page). Defaults to calling the phone number. */
-    schedule?: string;
+    /** "Schedule a Call" link (a booking page). Defaults to calling the phone number; false leaves the item out. */
+    schedule?: string | false;
+    /** Line under the phone number. Defaults to "Talk with us". */
+    phoneNote?: string;
     /** Program video beside the links. Without one, the links sit in two columns. */
     video?: { youtube: string; image: string };
     /** Alt text for the video thumbnail. */
@@ -44,18 +46,20 @@ const { thanks } = Astro.props;
               <p>Have questions? Our Advisor will assit you.</p>
             </div>
           </li>
-          <li>
-            <Icon src={programIcon("calendar.svg")} />
-            <div>
-              <a href={thanks.schedule ?? `tel:${thanks.phone}`} target={thanks.schedule ? "_blank" : undefined} rel={thanks.schedule ? "noopener" : undefined}>Schedule a Call</a>
-              <p>Our Advisor will call you based on your convenience</p>
-            </div>
-          </li>
+          {thanks.schedule !== false && (
+            <li>
+              <Icon src={programIcon("calendar.svg")} />
+              <div>
+                <a href={thanks.schedule ?? `tel:${thanks.phone}`} target={thanks.schedule ? "_blank" : undefined} rel={thanks.schedule ? "noopener" : undefined}>Schedule a Call</a>
+                <p>Our Advisor will call you based on your convenience</p>
+              </div>
+            </li>
+          )}
           <li>
             <Icon src={programIcon("phone-thanks.svg")} />
             <div>
               <a class="program-thanks_phone" href={`tel:${thanks.phone}`}>{thanks.phone}</a>
-              <p>Talk with us</p>
+              <p>{thanks.phoneNote ?? "Talk with us"}</p>
             </div>
           </li>
         </ul>
